@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pedidos de kjaras</title>
-<meta name="claude:search" content="Lista compartida de pedidos para una venta de kjaras. El equipo anota pedidos por nombre, cantidad y tipo (simple o doble), marca pagos y entregas, separa los cerrados, ve el total de platos, chuletas y chorizos, y coordina los deliverys por estado. Fondo crema con foto de la comida y un color por estado, con simple y doble bien visibles: verde pagado, naranja por cobrar, amarillo en progreso, azul entregado. También: order tracker, control de pedidos.">
+<meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;900&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/fontawesome.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/brands.min.css">
@@ -154,6 +154,7 @@ dialog{border:0;padding:0;margin:0 0 0 auto;width:min(100%,440px);max-width:none
   <div id="pie"><p id="ferr" class="ojo" role="alert" hidden></p><button class="go" id="save">Guardar pedido</button><button type="button" class="txt" id="borrar" hidden>Borrar este pedido</button></div>
 </form></dialog>
 <div id="toast" role="status" hidden><span></span><button type="button">Deshacer</button></div>
+<script src="nube.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -174,7 +175,7 @@ const suma=(l,k)=>{const c=set2(k);return c?l.reduce((t,o)=>t+ent(o.simple)*c[0]
 const bs=l=>{const v=suma(l,'precio');return v===null?'—':'Bs '+fmt(v)};
 const platos=l=>l.reduce((t,o)=>t+ent(o.simple)+ent(o.doble),0);
 const alerta=t=>{$('msg').hidden=!t;$('msg').firstElementChild.textContent=t||''};
-const fallo=e=>e?.code==='invalid_argument'?'No se pudo guardar. Pide que te inviten como Editor, o revisa si alguien borró este pedido.':e?.code==='revoked'||e?.code==='not_granted'?'Se perdió el acceso a la lista. Vuelve a abrir la página.':'No se guardó. Revisa tu conexión e intenta otra vez.';
+const fallo=e=>e?.code==='invalid_argument'?'No se pudo guardar. Revisa si alguien borró este pedido.':e?.code==='revoked'||e?.code==='not_granted'?'Se perdió el acceso a la lista. Vuelve a abrir la página.':'No se guardó. Revisa tu conexión e intenta otra vez.';
 
 // Solo cambia las tarjetas que son distintas, para no perder el foco
 function pintar(box,items,html,vacio){
@@ -227,7 +228,7 @@ function ferr(t){$('ferr').hidden=!t;$('ferr').textContent=t||''}
 function limpiar(){for(const i of TXT)$(i).value=i==='simple'||i==='doble'?0:'';entrega='recojo';pago=false;editId=null;orig=null;draft=newId();ferr('');formUI()}
 const leer=()=>({nombre:$('nombre').value.trim(),simple:ent($('simple').value),doble:ent($('doble').value),entrega,tel:$('tel').value.trim(),dir:$('dir').value.trim(),nota:$('nota').value.trim(),pagado:pago});
 function editar(o){editId=o.id;for(const i of TXT)$(i).value=o[i]??(i==='simple'||i==='doble'?0:'');entrega=o.entrega==='delivery'?'delivery':'recojo';pago=!!o.pagado;orig=leer();ferr('');formUI();abrir()}
-const listo=()=>{if(!db){alerta('Todavía no hay conexión con la lista. Entra con tu cuenta de Claude y espera a que diga "En vivo".');return false}return true};
+const listo=()=>{if(!db){alerta('Todavía no hay conexión con la lista. Espera a que diga "En vivo".');return false}return true};
 
 $('f').addEventListener('submit',async ev=>{ev.preventDefault();if(saving)return;
   const v=leer();if(!v.nombre)return ferr('Escribe el nombre.');if(!v.simple&&!v.doble)return ferr('Agrega al menos un plato.');
@@ -285,9 +286,9 @@ function arranca(d){
   if(d?.v){for(const i of TXT)if(i in d.v)$(i).value=d.v[i];entrega=d.entrega||'recojo';pago=!!d.pago;editId=d.editId||null;orig=d.orig||null;draft=d.draft||draft;if(d.c){cfgDirty=true;for(const k in d.c)$(k).value=d.c[k]}}
   formUI();ver();pinta();if(d?.abierto)abrir();guardaHot();conecta()}
 async function conecta(){
-  timer=setTimeout(()=>{$('live').textContent='Sin conexión';alerta('No se puede cargar la lista todavía. Revisa tu internet y que hayas entrado con tu cuenta de Claude.')},10000);
+  timer=setTimeout(()=>{$('live').textContent='Sin conexión';alerta('No se puede cargar la lista todavía. Revisa tu internet y el PIN del equipo.')},10000);
   db=window.claude?.use?await window.claude.use('db'):null;
-  if(!db){clearTimeout(timer);$('live').textContent='Sin acceso';alerta('Para ver y anotar pedidos, entra con tu cuenta de Claude y pide que te inviten como Editor.');return}
+  if(!db){clearTimeout(timer);$('live').textContent='Sin acceso';alerta('No se pudo abrir la lista. Recarga la página.');return}
   const err=e=>{clearTimeout(timer);$('live').textContent='Sin conexión';alerta('Se cortó la conexión con la lista. Vuelve a abrir la página.')};
   db.collection('pedidos').onSnapshot(s=>{
     base=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>num(b.creado)-num(a.creado));mezcla();

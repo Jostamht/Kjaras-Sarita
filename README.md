@@ -20,11 +20,38 @@ Página para llevar los pedidos de la venta de kjaras del sábado 26 de diciembr
 
 ## Archivos
 
-- `index.html`: toda la página (HTML, CSS y JavaScript, sin compilar nada).
-- `kjaras.jpg`: foto del encabezado.
+- `public/index.html`: la página (HTML, CSS y JavaScript, sin compilar nada).
+- `public/nube.js`: conecta la página con la API, pide el PIN y maneja el respaldo.
+- `public/kjaras.jpg`: foto del encabezado.
+- `src/index.js`: API en Cloudflare Workers.
+- `wrangler.jsonc`: configuración de Cloudflare, con la base de datos D1.
 
-## Dónde funciona
+## Publicar en Cloudflare
 
-La lista compartida usa la base de datos de los artifacts de Claude (`claude.use("db")`), así que la página funciona completa solo desde su enlace en Claude. Abierta desde GitHub Pages o desde el archivo se ve el diseño, pero no carga ni guarda pedidos. Para usarla en otro lugar hay que conectarla a otra base de datos.
+1. En Cloudflare, entrar a **Workers & Pages**, elegir **Create application** y luego **Import a repository**.
+2. Elegir este repositorio, dejar el nombre `kjaras-sarita` y hacer deploy. La base de datos y las tablas se crean solas.
+3. Abrir el enlace `workers.dev` apenas termine: la primera persona que entra crea el PIN del equipo (de 4 a 8 números).
+4. Si hay una copia de pedidos, cargarla en **Conteo > Respaldo**.
 
-Este repositorio no contiene pedidos, nombres ni teléfonos de clientes.
+Para cambiar el PIN, ejecutar esto en la consola de la base de datos D1 y volver a abrir la página:
+
+```sql
+DELETE FROM ajustes WHERE nombre = 'pin';
+```
+
+Cada cambio en `main` se publica solo.
+
+## Cómo funciona
+
+- Los cambios aparecen en los demás celulares en unos 4 segundos.
+- Cada cambio guarda solo el campo que se tocó, así dos personas pueden trabajar en el mismo pedido.
+- Después de 10 PIN equivocados, esa conexión se bloquea 15 minutos.
+
+## Probar en la computadora
+
+```
+npm install
+npm run dev
+```
+
+Los pedidos, nombres, teléfonos y el PIN no van en este repositorio.

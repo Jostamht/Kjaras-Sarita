@@ -71,9 +71,9 @@ main{padding-block:20px 60px}
 button{transition:transform .1s}button:active{transform:scale(.95)}
 .o[data-hk=pago] [data-k=pago] i,.o[data-hk=ent] [data-k=ent] i,.o[data-hk=est] .est [aria-pressed=true]{animation:pop .3s ease-out}
 @keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:none}}
-.hd,.lista .o{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) 84px 150px 210px 56px;gap:4px 16px;align-items:center;padding:6px 12px}
+.hd,.lista .o{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) 112px 150px 210px 56px;gap:4px 16px;align-items:center;padding:6px 12px}
 .hd{background:var(--alt);font-weight:600;font-size:14px;padding-block:10px}
-.lista .o{border-bottom:1px solid var(--line);min-height:58px}.tot,.hd .r{text-align:right}
+.lista .o{border-bottom:1px solid var(--line);min-height:58px}.tot,.hd .r{text-align:right}.tot{font-size:25px;font-weight:900;line-height:1.1;white-space:nowrap;font-variant-numeric:normal}.tot small{font-size:15px;font-weight:700}
 .chk{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px 6px 9px;font-size:15px}
 .chk i{flex:none;width:22px;height:22px;border:2px solid var(--c);border-radius:3px;background:#FFFDF9;display:grid;place-items:center}
 .chk[aria-pressed=true] i{background:var(--c)}
@@ -179,6 +179,7 @@ const mezcla=()=>{rows=base.map(o=>opt.has(o.id)?{...o,...opt.get(o.id).c}:o)},v
 const cerrado=o=>!!o.pagado&&estado(o)==='enviado';
 const estado=o=>EST.some(e=>e[0]===o.estado)?o.estado:'pendiente';
 const tipos=o=>`<div class="tipos">${[['simple','Simple',''],['doble','Doble',' d']].filter(t=>ent(o[t[0]])).map(t=>`<span class="cu">${ent(o[t[0]])} <span class="tipo${t[2]}">${t[1]}</span></span>`).join('')}</div>`;
+const precio=o=>{const v=suma([o],'precio');return `<b class="tot">${v===null?'—':`<small>Bs</small> ${esc(fmt(v))}`}</b>`};
 const set2=k=>{const a=cfg?.simple?.[k],b=cfg?.doble?.[k];return typeof a==='number'&&typeof b==='number'?[a,b]:null};
 const suma=(l,k)=>{const c=set2(k);return c?l.reduce((t,o)=>t+ent(o.simple)*c[0]+ent(o.doble)*c[1],0):null};
 const bs=l=>{const v=suma(l,'precio');return v===null?'—':'Bs '+fmt(v)};
@@ -202,10 +203,10 @@ function pintar(box,items,html,vacio){
 const COL={pendiente:'pend',progreso:'prog',enviado:'fin'};
 const caja=(k,on,si,no,c1,c0)=>`<button class="chk ${on?c1:c0}" data-k="${k}" data-a="${k}" aria-pressed="${on}"><i aria-hidden="true"></i>${on?si:no}</button>`;
 function tarjeta(o){const d=o.entrega==='delivery',e=estado(o);
-  return `<div class="cli"><h3>${esc(o.nombre)}</h3>${o.nota?`<p class="soft">${esc(o.nota)}</p>`:''}</div><div class="pl">${tipos(o)}</div><b class="tot">${esc(bs([o]))}</b><div class="pg">${caja('pago',!!o.pagado,'Pagado','Por cobrar','ok','due')}</div><div class="en">${d?`<a class="tag ${COL[e]}" href="#delivery">Delivery: ${EST.find(x=>x[0]===e)[1].toLowerCase()}</a>`:caja('ent',e==='enviado','Entregado','Recoge','fin','pend')}</div><button class="txt ed" data-k="edit" data-a="edit" aria-label="Editar pedido de ${esc(o.nombre)}">Editar</button>`}
+  return `<div class="cli"><h3>${esc(o.nombre)}</h3>${o.nota?`<p class="soft">${esc(o.nota)}</p>`:''}</div><div class="pl">${tipos(o)}</div>${precio(o)}<div class="pg">${caja('pago',!!o.pagado,'Pagado','Por cobrar','ok','due')}</div><div class="en">${d?`<a class="tag ${COL[e]}" href="#delivery">Delivery: ${EST.find(x=>x[0]===e)[1].toLowerCase()}</a>`:caja('ent',e==='enviado','Entregado','Recoge','fin','pend')}</div><button class="txt ed" data-k="edit" data-a="edit" aria-label="Editar pedido de ${esc(o.nombre)}">Editar</button>`}
 function wa(t){let d=String(t||'').replace(/\D/g,'');if(d.length===8)d='591'+d;return d.length>=10?`<a href="https://wa.me/${d}" target="_blank" rel="noopener" class="wa"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>WhatsApp</a>`:''}
 function envio(o){const e=estado(o);
-  return `<div class="top"><h3>${esc(o.nombre)}</h3><button class="txt" data-k="edit" data-a="edit" aria-label="Editar pedido de ${esc(o.nombre)}">Editar</button></div>${tipos(o)}<p><span class="tag ${o.pagado?'ok">Pagado':'due">Cobrar '+esc(bs([o]))}</span></p><p>${o.tel?`<b class="tel">${esc(o.tel)}</b> ${wa(o.tel)}`:'<span class="ojo">Falta el teléfono</span>'}</p><p>${o.dir?esc(o.dir):'<span class="ojo">Falta la dirección</span>'}</p>${o.nota?`<p class="soft">${esc(o.nota)}</p>`:''}<div class="est" role="group" aria-label="Estado">${EST.map(([k,t])=>`<button class="${COL[k]}" data-k="${k}" data-a="est" data-e="${k}" aria-pressed="${e===k}">${t}</button>`).join('')}</div>`}
+  return `<div class="top"><h3>${esc(o.nombre)}</h3><button class="txt" data-k="edit" data-a="edit" aria-label="Editar pedido de ${esc(o.nombre)}">Editar</button></div><div class="top">${tipos(o)}${precio(o)}</div><p><span class="tag ${o.pagado?'ok">Pagado':'due">Por cobrar'}</span></p><p>${o.tel?`<b class="tel">${esc(o.tel)}</b> ${wa(o.tel)}`:'<span class="ojo">Falta el teléfono</span>'}</p><p>${o.dir?esc(o.dir):'<span class="ojo">Falta la dirección</span>'}</p>${o.nota?`<p class="soft">${esc(o.nota)}</p>`:''}<div class="est" role="group" aria-label="Estado">${EST.map(([k,t])=>`<button class="${COL[k]}" data-k="${k}" data-a="est" data-e="${k}" aria-pressed="${e===k}">${t}</button>`).join('')}</div>`}
 function pinta(){
   const q=$('q').value.trim().toLowerCase(),wait='Cargando pedidos…',no=rows.filter(o=>!o.pagado),f=rows.filter(o=>estado(o)!=='enviado'),pag=rows.filter(o=>o.pagado);
   const A=rows.filter(o=>!cerrado(o)),C=rows.filter(cerrado),busca=o=>!q||`${o.nombre||''} ${o.tel||''}`.toLowerCase().includes(q),enC=q&&fPed!=='cerrados'?C.filter(busca).length:0;

@@ -23,6 +23,7 @@ Página para llevar los pedidos de la venta de kjaras del sábado 26 de diciembr
 - `public/index.html`: la página (HTML, CSS y JavaScript, sin compilar nada).
 - `public/nube.js`: conecta la página con la API, pide el PIN y maneja el respaldo.
 - `public/kjaras.jpg`: foto del encabezado.
+- `public/vista.jpg`: imagen que aparece al compartir el enlace.
 - `src/index.js`: API en Cloudflare Workers.
 - `wrangler.jsonc`: configuración de Cloudflare, con la base de datos D1.
 

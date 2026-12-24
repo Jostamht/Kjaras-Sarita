@@ -32,7 +32,12 @@ async function revisarPin(req, env, guardado) {
 
 export default {
   async fetch(req, env) {
-    const { pathname } = new URL(req.url);
+    const { pathname, origin } = new URL(req.url);
+    if (pathname === "/") { // WhatsApp necesita la dirección completa de la imagen de vista previa
+      return new HTMLRewriter()
+        .on('meta[property="og:image"]', { element: (e) => { e.setAttribute("content", origin + "/vista.jpg"); } })
+        .transform(await env.ASSETS.fetch(req));
+    }
     if (!pathname.startsWith("/api/")) return new Response("No existe", { status: 404 });
     try {
       await crearTablas(env.DB);

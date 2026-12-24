@@ -3,7 +3,7 @@
   "name": "kjaras-sarita",
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./public" },
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/"] },
   "d1_databases": [
     { "binding": "DB", "database_name": "kjaras-sarita", "database_id": "815d6579-c248-45a7-bb06-e83504808e12" }
   ]

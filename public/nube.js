@@ -59,9 +59,15 @@
 
   const dlg = document.createElement("dialog");
   dlg.id = "entrar";
-  dlg.innerHTML = `<form style="display:grid;gap:16px;padding:24px"><h2>Entrar a la lista</h2><label for="pin">PIN del equipo<input id="pin" type="text" inputmode="numeric" autocomplete="off" pattern="[0-9]{4,8}" maxlength="8" title="De 4 a 8 números" required style="font-size:24px;letter-spacing:.2em"></label><p id="epin" class="ojo" role="alert"></p><button class="go" id="bpin">Entrar</button></form>`;
+  dlg.setAttribute("aria-labelledby", "marca");
+  dlg.innerHTML = `<div class="foto"></div><form><p id="marca">KJARAS</p><label for="pin">PIN<input id="pin" type="password" inputmode="numeric" autocomplete="current-password" pattern="[0-9]{4,8}" maxlength="8" title="De 4 a 8 números" required></label><p id="epin" class="ojo" role="alert"></p><button class="go">Entrar</button></form>`;
   const estilo = document.createElement("style");
-  estilo.textContent = "#entrar{margin:auto;width:min(92%,380px);height:fit-content;border-radius:6px}";
+  estilo.textContent = `#entrar{margin:0;width:100%;max-width:none;height:100%}#entrar[open]{display:flex;flex-direction:column}
+#entrar .foto{flex:0 0 32%;background:url(kjaras.jpg) 40% 45%/cover;border-bottom:6px solid var(--yel)}
+#entrar form{display:grid;gap:16px;width:min(100%,360px);margin:0 auto;padding:32px 20px}
+#marca{font-size:46px;font-weight:900;line-height:1;letter-spacing:-.02em;text-align:center}
+#pin{min-height:56px;font-size:26px;font-weight:700;letter-spacing:.3em;text-align:center}
+#entrar .go{min-height:52px}#epin{text-align:center}#epin:empty{display:none}`;
   document.head.append(estilo);
   document.body.append(dlg);
   dlg.addEventListener("cancel", (e) => e.preventDefault());
@@ -69,6 +75,7 @@
     $("epin").textContent = t;
     if (!dlg.open) { $("pin").value = ""; dlg.showModal(); }
   };
+  if (!pin) pedirPin("");
   dlg.querySelector("form").addEventListener("submit", (e) => {
     e.preventDefault();
     pin = $("pin").value.trim();

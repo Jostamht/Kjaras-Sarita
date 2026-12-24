@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pedidos de kjaras</title>
+<meta name="claude:search" content="Lista compartida de pedidos para una venta de kjaras. El equipo anota pedidos por nombre, cantidad y tipo (simple o doble), marca pagos y entregas, separa los cerrados, ve el total de platos, chuletas y chorizos, y coordina los deliverys por estado. Fondo crema con foto de la comida y un color por estado, con simple y doble bien visibles: verde pagado, naranja por cobrar, amarillo en progreso, azul entregado. También: order tracker, control de pedidos.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;900&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/fontawesome.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/brands.min.css">
+<style>
+/* Crema de fondo. Un color por estado: verde pagado, naranja por cobrar, arena pendiente, amarillo en progreso, azul entregado o enviado */
+:root,:root[data-theme]{color-scheme:light;--bg:#FFF3E3;--alt:#F6E3CC;--ink:#4A1410;--soft:#76493C;--line:#E8CFB4;--org:#B3360A;--btn:#4A1410;--onbtn:#FFF3E3;--yel:#FFC93C;--dark:#4A1410}
+.ok{--c:#285F28;--f:#D3E8BF}.due{--c:#A83208;--f:#FFD3BC}.pend{--c:#6B4334;--f:#F1DAC0}.prog{--c:#5E3E00;--f:#FFD45C}.fin{--c:#1B4F73;--f:#C5DEEC}
+.tag,.chk{background:var(--f);color:var(--c);font-weight:700;border-radius:4px}.tag{display:inline-block;padding:2px 10px;font-size:14px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Montserrat,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:20px;font-weight:700}h3{font-size:16px;font-weight:700;overflow-wrap:anywhere}
+button,input{font:inherit;color:inherit}button{min-height:44px;padding:8px 16px;border:0;border-radius:4px;background:var(--alt);font-weight:600;cursor:pointer}button:disabled{opacity:.5}
+.go{background:var(--btn);color:var(--onbtn);font-weight:700}
+.txt{background:none;padding:8px 0;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+input{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--soft);border-radius:4px;background:#FFFDF9;font-size:16px}
+label{display:block;font-weight:600;font-size:14px}label input{margin-top:5px;font-weight:500}
+a{color:inherit;text-underline-offset:3px}:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.wrap{max-width:1120px;margin:auto;padding-inline:16px}.soft{color:var(--soft);font-size:14px}.ojo{color:var(--org);font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:relative;background:var(--bg);color:var(--ink);overflow:hidden}
+header::before,header::after{content:"";position:absolute;inset:0 0 0 auto;width:47%}
+header::before{background:var(--yel);clip-path:polygon(42px 0,100% 0,100% 100%,12px 100%)}
+header::after{background:url(kjaras.jpg) 40% 45%/cover;clip-path:polygon(50px 0,100% 0,100% 100%,20px 100%)}
+header .wrap{position:relative;z-index:1;padding-block:20px 18px;min-height:128px;display:grid;align-content:center}
+header .wrap>*{max-width:52%}
+h1{font-size:clamp(34px,10vw,64px);font-weight:900;line-height:1;letter-spacing:-.02em}
+header p{font-weight:600;font-size:15px;margin-top:6px}#live{font-size:13px;color:var(--soft);margin-top:4px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);color:var(--dark);border-top:5px solid var(--yel);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:stretch;gap:28px}
+nav a{display:grid;place-items:center;min-height:52px;font-weight:700;text-decoration:none;border-block:4px solid transparent}
+nav a[aria-current]{border-bottom-color:#C2410C}
+#nuevo{margin:6px 0 6px auto;background:#4A1410;color:#fff;font-weight:700}
+#msg{background:#C2410C;color:#fff;font-weight:600;padding-block:12px}
+main{padding-block:20px 60px}
+@media(max-width:699px){nav .wrap{justify-content:space-between;gap:8px}#nuevo{position:fixed;inset:auto 16px 16px;margin:0;min-height:54px;box-shadow:0 0 0 4px var(--bg)}main{padding-bottom:180px}}
+</style>
+<header><div class="wrap"><h1>KJARAS</h1><p>Sábado 26 de diciembre</p><p id="live" role="status">Conectando…</p></div></header>
+<nav aria-label="Secciones"><div class="wrap"><a href="#pedidos">Pedidos</a><a href="#delivery">Delivery</a><a href="#conteo">Conteo</a><button id="nuevo" type="button">Nuevo pedido</button></div></nav>
+<div id="msg" role="alert" hidden><p class="wrap"></p></div>
+<main class="wrap">
+
+<style>
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;margin-bottom:14px}
+.bar input{flex:1 1 240px;max-width:380px}
+#fp{display:flex;gap:4px 28px}#fp button{background:none;padding:6px 0;border-radius:0;color:var(--soft);border-bottom:4px solid transparent;font-size:14px;line-height:1.2;text-align:left;white-space:nowrap}
+#fp button[aria-pressed=true]{color:var(--ink);border-color:var(--org);font-weight:700}#fp b{display:block;font-size:24px;font-weight:700}
+@media(max-width:699px){#fp{flex:1 1 100%;justify-content:space-between;gap:4px}#fp button{font-size:13px;font-weight:600!important}}
+.tipos{display:flex;flex-wrap:wrap;gap:6px}.tipo{display:inline-flex;align-items:center;gap:7px;padding:3px 10px;border-radius:4px;background:#8A5641;color:#FFF3E3;font-weight:700;font-size:15px;line-height:1.3}
+.cu{display:inline-flex;align-items:center;gap:7px;margin-right:10px;font-size:18px;font-weight:600}.cu,#fp b{font-variant-numeric:normal}.tipo.d{background:#4A1410}
+button{transition:transform .1s}button:active{transform:scale(.95)}
+.o[data-hk=pago] [data-k=pago] i,.o[data-hk=ent] [data-k=ent] i,.o[data-hk=est] .est [aria-pressed=true]{animation:pop .3s ease-out}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:none}}
+.hd,.lista .o{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) 84px 150px 210px 56px;gap:4px 16px;align-items:center;padding:6px 12px}
+.hd{background:var(--alt);font-weight:600;font-size:14px;padding-block:10px}
+.lista .o{border-bottom:1px solid var(--line);min-height:58px}.tot,.hd .r{text-align:right}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px 6px 9px;font-size:15px}
+.chk i{flex:none;width:22px;height:22px;border:2px solid var(--c);border-radius:3px;background:#FFFDF9;display:grid;place-items:center}
+.chk[aria-pressed=true] i{background:var(--c)}
+.chk[aria-pressed=true] i::after{content:"";width:11px;height:5px;border:solid #fff;border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg)}
+.en a{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;font-size:15px}
+.none{padding:22px 0;color:var(--soft)}
+@media(max-width:859px){.hd{display:none}.lista{border-top:1px solid var(--line)}
+.lista .o{grid-template-columns:auto auto minmax(0,1fr);grid-template-areas:"cli cli tot" "pl pl pl" "pg en ed";padding:14px 0 6px;gap:0 22px}
+.cli{grid-area:cli}.pl{grid-area:pl}.tot{grid-area:tot;white-space:nowrap;justify-self:end}.pg{grid-area:pg}.en{grid-area:en;font-size:15px}.ed{grid-area:ed;justify-self:end}}.lista .o{row-gap:4px}@media(max-width:859px){.lista .chk,.lista .en a{font-size:14px;padding-inline:8px 10px}}
+@media(max-width:400px){.lista .o{column-gap:8px}}
+</style>
+<section id="pedidos">
+  <div class="bar"><div id="fp" role="group" aria-label="Ver pedidos"><button data-f="todos"><b></b>Abiertos</button><button data-f="sinpagar"><b></b>Por cobrar</button><button data-f="falta"><b></b>Por entregar</button><button data-f="cerrados"><b></b>Cerrados</button></div>
+  <input id="q" type="search" placeholder="Buscar nombre o teléfono" aria-label="Buscar"></div>
+  <div class="hd" aria-hidden="true"><span>Cliente</span><span>Platos</span><span class="r">Total</span><span>Pago</span><span>Entrega</span><span></span></div>
+  <div id="lp" class="lista"></div>
+</section>
+
+<style>
+#conteo{max-width:820px}
+table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{padding:12px 8px;text-align:right;border-bottom:1px solid var(--line)}th:first-child{text-align:left}
+thead th{font-weight:600;font-size:14px;color:var(--soft)}tbody th{font-weight:600}td{font-size:20px;font-weight:600}
+tfoot th,tfoot td{background:var(--yel);color:#4A1410;border:0;font-weight:700}tfoot td{font-size:clamp(32px,9vw,52px);font-weight:900;line-height:1.1}
+.sub{margin:36px 0 12px}
+#pista{height:26px;background:#D9581F;border-radius:3px;overflow:hidden}#barra{height:100%;width:0;background:#4C8A3F}
+.par{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin-top:10px}.par b{display:block;font-size:22px;font-weight:700}.par div:nth-child(2){text-align:right}
+details{margin-top:36px;border-top:1px solid var(--line)}summary{padding-block:14px;font-weight:700;cursor:pointer}
+#cfg{max-width:460px;display:grid;gap:14px}.rec{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(2,minmax(0,1fr));gap:8px 12px;align-items:center}.rec input{text-align:center}
+</style>
+<section id="conteo" hidden>
+  <table><thead><tr><th></th><th scope="col">Platos</th><th scope="col">Chuletas</th><th scope="col">Chorizos</th></tr></thead>
+  <tbody><tr><th scope="row">Simple</th><td id="t00">—</td><td id="t01">—</td><td id="t02">—</td></tr><tr><th scope="row">Doble</th><td id="t10">—</td><td id="t11">—</td><td id="t12">—</td></tr></tbody>
+  <tfoot><tr><th scope="row">Total</th><td id="t20">—</td><td id="t21">—</td><td id="t22">—</td></tr></tfoot></table>
+  <p id="aviso" class="ojo" style="margin-top:12px" hidden>Falta indicar abajo cuántas chuletas y chorizos lleva cada plato.</p>
+  <h2 class="sub">Dinero: <span id="btot">—</span> en total</h2>
+  <div id="pista"><div id="barra"></div></div>
+  <div class="par"><div style="color:#285F28;font-weight:700">Pagado<b id="bpag">—</b></div><div class="ojo">Por cobrar<b id="bno">—</b></div></div>
+  <h2 class="sub">Entrega</h2>
+  <div class="par"><div>Platos entregados<b id="pok">—</b></div><div>Platos por entregar<b id="pfalta">—</b></div></div>
+  <details><summary>Cambiar precios y qué lleva cada plato</summary>
+  <form id="cfg" autocomplete="off"><div class="rec">
+      <span></span><b>Simple</b><b>Doble</b>
+      <span>Chuletas</span><input id="s_chuleta" type="number" inputmode="decimal" min="0" step="any" aria-label="Chuletas en un simple"><input id="d_chuleta" type="number" inputmode="decimal" min="0" step="any" aria-label="Chuletas en un doble">
+      <span>Chorizos</span><input id="s_chorizo" type="number" inputmode="decimal" min="0" step="any" aria-label="Chorizos en un simple"><input id="d_chorizo" type="number" inputmode="decimal" min="0" step="any" aria-label="Chorizos en un doble">
+      <span>Precio (Bs)</span><input id="s_precio" type="number" inputmode="decimal" min="0" step="any" aria-label="Precio del simple"><input id="d_precio" type="number" inputmode="decimal" min="0" step="any" aria-label="Precio del doble">
+    </div><button class="go" id="csave">Guardar</button><p id="cmsg" class="soft" role="status"></p></form></details>
+</section>
+
+<style>
+#delivery{display:grid;gap:28px}@media(min-width:860px){#delivery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#delivery h2{background:var(--f);color:var(--c);border-radius:4px;padding:10px 12px;display:flex;justify-content:space-between}
+#delivery .o{padding:14px 0 18px;border-bottom:1px solid var(--line);display:grid;gap:4px}#delivery .none{padding:14px 12px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.top h3{font-size:18px}.tel{font-size:18px;margin-right:12px}.wa{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px;border-radius:4px;background:#0F7A41;color:#fff;font-weight:700;text-decoration:none;transition:transform .1s}.wa:active{transform:scale(.95)}.wa i{font-size:22px}
+.est{display:grid;grid-template-columns:auto auto auto;margin-top:8px;border:1px solid var(--soft);border-radius:4px;overflow:hidden}
+.est button{padding:6px 4px;border-radius:0;font-size:14px;background:none;white-space:nowrap}.est button+button{border-left:1px solid var(--soft)}
+[aria-pressed=true]:is(.est *,.dos *,#pagado){background:var(--f,var(--yel));color:var(--c,#4A1410);font-weight:700}
+.lista .o.ya,#delivery .o.ya{background:#E6D0B8;color:#6B4334;border-color:#D0B495;padding-inline:12px}#lp.cer .o.ya{background:none;color:inherit;border-color:var(--line)}
+</style>
+<section id="delivery" hidden>
+  <div><h2 class="pend">Pendiente <span id="n_pendiente"></span></h2><div id="l_pendiente"></div></div>
+  <div><h2 class="prog">En progreso <span id="n_progreso"></span></h2><div id="l_progreso"></div></div>
+  <div><h2 class="fin">Enviado, falta cobrar <span id="n_enviado"></span></h2><div id="l_enviado"></div></div>
+</section>
+</main>
+
+<style>
+dialog{border:0;padding:0;margin:0 0 0 auto;width:min(100%,440px);max-width:none;height:100%;max-height:none;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#1E0C08B3}
+#f{min-height:100%;display:flex;flex-direction:column;gap:18px;padding:16px 20px 20px}
+#f .top h2{font-size:24px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;margin-top:5px}.step button{padding:0;font-size:22px}.step input{padding:4px;text-align:center;font-weight:700;font-size:20px;appearance:textfield;border-radius:0}.step input::-webkit-inner-spin-button{appearance:none}
+.dos{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--soft);border-radius:4px;overflow:hidden}.dos button{border-radius:0;background:none}
+#pagado{border:1px solid var(--soft);background:none}#fdel{display:grid;gap:18px}
+#pie{margin-top:auto;display:grid;gap:6px}#borrar{color:var(--org)}
+#toast{position:fixed;inset:auto 16px 84px;margin:auto;max-width:440px;background:#4A1410;color:#FFF3E3;border-radius:4px;padding:8px 8px 8px 16px;min-height:52px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:9;font-weight:600;box-shadow:0 0 0 2px var(--yel)}#toast button{background:var(--yel);color:#4A1410}
+</style>
+<dialog id="dlg" aria-labelledby="ftitle"><form id="f" autocomplete="off" novalidate>
+  <div class="top"><h2 id="ftitle">Nuevo pedido</h2><button type="button" class="txt" id="cancel">Cerrar</button></div>
+  <label for="nombre">Nombre<input id="nombre" maxlength="80"></label>
+  <div class="two">
+    <div><label for="simple">Simple</label><div class="step"><button type="button" data-step="simple" data-d="-1" aria-label="Quitar un simple">−</button><input id="simple" type="number" inputmode="numeric" min="0" value="0"><button type="button" data-step="simple" data-d="1" aria-label="Agregar un simple">+</button></div></div>
+    <div><label for="doble">Doble</label><div class="step"><button type="button" data-step="doble" data-d="-1" aria-label="Quitar un doble">−</button><input id="doble" type="number" inputmode="numeric" min="0" value="0"><button type="button" data-step="doble" data-d="1" aria-label="Agregar un doble">+</button></div></div>
+  </div>
+  <div class="dos" role="group" aria-label="Entrega"><button type="button" data-ent="recojo">Recoge</button><button type="button" data-ent="delivery">Delivery</button></div>
+  <div id="fdel" hidden><label for="tel">Teléfono<input id="tel" type="tel" inputmode="tel" maxlength="30"></label><label for="dir">Dirección<input id="dir" maxlength="200"></label></div>
+  <label for="nota">Nota (opcional)<input id="nota" maxlength="200"></label>
+  <button type="button" id="pagado" class="ok" aria-pressed="false">Todavía no pagó</button>
+  <div id="pie"><p id="ferr" class="ojo" role="alert" hidden></p><button class="go" id="save">Guardar pedido</button><button type="button" class="txt" id="borrar" hidden>Borrar este pedido</button></div>
+</form></dialog>
+<div id="toast" role="status" hidden><span></span><button type="button">Deshacer</button></div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const num=v=>{v=Number(v);return Number.isFinite(v)&&v>0?v:0},ent=v=>Math.floor(num(v)),fmt=n=>(Math.round(n*100)/100).toLocaleString('es-BO');
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const EST=[['pendiente','Pendiente'],['progreso','En progreso'],['enviado','Enviado']];
+const TXT=['nombre','simple','doble','tel','dir','nota'],CF=['chuleta','chorizo','precio'];
+let db=null,rows=[],cfg=null,loaded=false,cfgLoaded=false,editId=null,draft=newId(),orig=null,entrega='recojo',pago=false,fPed='todos',cfgDirty=false,saving=false,timer,toastT;
+const colas=new Map(),opt=new Map(),fijo=new Map(); // opt: cambios aún sin confirmar. fijo: pedidos que esperan un momento en su lugar
+let base=[];
+const mezcla=()=>{rows=base.map(o=>opt.has(o.id)?{...o,...opt.get(o.id).c}:o)},vis=o=>fijo.has(o.id)?{...o,...fijo.get(o.id).old}:o;
+
+const cerrado=o=>!!o.pagado&&estado(o)==='enviado';
+const estado=o=>EST.some(e=>e[0]===o.estado)?o.estado:'pendiente';
+const tipos=o=>`<div class="tipos">${[['simple','Simple',''],['doble','Doble',' d']].filter(t=>ent(o[t[0]])).map(t=>`<span class="cu">${ent(o[t[0]])} <span class="tipo${t[2]}">${t[1]}</span></span>`).join('')}</div>`;
+const set2=k=>{const a=cfg?.simple?.[k],b=cfg?.doble?.[k];return typeof a==='number'&&typeof b==='number'?[a,b]:null};
+const suma=(l,k)=>{const c=set2(k);return c?l.reduce((t,o)=>t+ent(o.simple)*c[0]+ent(o.doble)*c[1],0):null};
+const bs=l=>{const v=suma(l,'precio');return v===null?'—':'Bs '+fmt(v)};
+const platos=l=>l.reduce((t,o)=>t+ent(o.simple)+ent(o.doble),0);
+const alerta=t=>{$('msg').hidden=!t;$('msg').firstElementChild.textContent=t||''};
+const fallo=e=>e?.code==='invalid_argument'?'No se pudo guardar. Pide que te inviten como Editor, o revisa si alguien borró este pedido.':e?.code==='revoked'||e?.code==='not_granted'?'Se perdió el acceso a la lista. Vuelve a abrir la página.':'No se guardó. Revisa tu conexión e intenta otra vez.';
+
+// Solo cambia las tarjetas que son distintas, para no perder el foco
+function pintar(box,items,html,vacio){
+  const old=new Map([...box.children].map(e=>[e.dataset.id,e]));let prev=null;
+  if(!items.length){if(box.dataset.v!==vacio){box.innerHTML=`<p class="none">${esc(vacio)}</p>`;box.dataset.v=vacio}return}
+  if(box.dataset.v){box.innerHTML='';old.clear();delete box.dataset.v}
+  for(const o of items){
+    const h=html(o);let e=old.get(o.id);old.delete(o.id);
+    if(!e){e=document.createElement('article');e.className='o';e.dataset.id=o.id}
+    if(e._h!==h){const k=e.contains(document.activeElement)?document.activeElement.dataset.k:null;e.innerHTML=h;e._h=h;if(k)e.querySelector(`[data-k="${k}"]`)?.focus()}
+    e.classList.toggle('ya',estado(vis(o))==='enviado');const hk=fijo.get(o.id)?.k;if(hk)e.dataset.hk=hk;else delete e.dataset.hk;const want=prev?prev.nextSibling:box.firstChild;if(want!==e)box.insertBefore(e,want);prev=e;
+  }
+  old.forEach(e=>e.remove());
+}
+const COL={pendiente:'pend',progreso:'prog',enviado:'fin'};
+const caja=(k,on,si,no,c1,c0)=>`<button class="chk ${on?c1:c0}" data-k="${k}" data-a="${k}" aria-pressed="${on}"><i aria-hidden="true"></i>${on?si:no}</button>`;
+function tarjeta(o){const d=o.entrega==='delivery',e=estado(o);
+  return `<div class="cli"><h3>${esc(o.nombre)}</h3>${o.nota?`<p class="soft">${esc(o.nota)}</p>`:''}</div><div class="pl">${tipos(o)}</div><b class="tot">${esc(bs([o]))}</b><div class="pg">${caja('pago',!!o.pagado,'Pagado','Por cobrar','ok','due')}</div><div class="en">${d?`<a class="tag ${COL[e]}" href="#delivery">Delivery: ${EST.find(x=>x[0]===e)[1].toLowerCase()}</a>`:caja('ent',e==='enviado','Entregado','Recoge','fin','pend')}</div><button class="txt ed" data-k="edit" data-a="edit" aria-label="Editar pedido de ${esc(o.nombre)}">Editar</button>`}
+function wa(t){let d=String(t||'').replace(/\D/g,'');if(d.length===8)d='591'+d;return d.length>=10?`<a href="https://wa.me/${d}" target="_blank" rel="noopener" class="wa"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>WhatsApp</a>`:''}
+function envio(o){const e=estado(o);
+  return `<div class="top"><h3>${esc(o.nombre)}</h3><button class="txt" data-k="edit" data-a="edit" aria-label="Editar pedido de ${esc(o.nombre)}">Editar</button></div>${tipos(o)}<p><span class="tag ${o.pagado?'ok">Pagado':'due">Cobrar '+esc(bs([o]))}</span></p><p>${o.tel?`<b class="tel">${esc(o.tel)}</b> ${wa(o.tel)}`:'<span class="ojo">Falta el teléfono</span>'}</p><p>${o.dir?esc(o.dir):'<span class="ojo">Falta la dirección</span>'}</p>${o.nota?`<p class="soft">${esc(o.nota)}</p>`:''}<div class="est" role="group" aria-label="Estado">${EST.map(([k,t])=>`<button class="${COL[k]}" data-k="${k}" data-a="est" data-e="${k}" aria-pressed="${e===k}">${t}</button>`).join('')}</div>`}
+function pinta(){
+  const q=$('q').value.trim().toLowerCase(),wait='Cargando pedidos…',no=rows.filter(o=>!o.pagado),f=rows.filter(o=>estado(o)!=='enviado'),pag=rows.filter(o=>o.pagado);
+  const A=rows.filter(o=>!cerrado(o)),C=rows.filter(cerrado),busca=o=>!q||`${o.nombre||''} ${o.tel||''}`.toLowerCase().includes(q),enC=q&&fPed!=='cerrados'?C.filter(busca).length:0;
+  const pasa={todos:o=>!cerrado(o),sinpagar:o=>!o.pagado,falta:o=>estado(o)!=='enviado',cerrados:cerrado}[fPed],ya=o=>estado(vis(o))==='enviado';
+  $('lp').classList.toggle('cer',fPed==='cerrados');
+  pintar($('lp'),rows.filter(o=>pasa(vis(o))&&busca(o)).sort((a,b)=>ya(a)-ya(b)),tarjeta,!loaded?wait:!rows.length?'Todavía no hay pedidos. Anota el primero.':enC?`No está aquí. Hay ${enC} en Cerrados.`:q?'Ningún pedido coincide.':{todos:'Todos los pedidos están cerrados.',sinpagar:'Todo está cobrado.',falta:'Todo está entregado.',cerrados:'Todavía no hay pedidos cerrados. Llegan aquí cuando están pagados y entregados.'}[fPed]);
+  const nf={todos:A.length,sinpagar:no.length,falta:f.length,cerrados:C.length};
+  document.querySelectorAll('#fp button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.f===fPed);b.firstElementChild.textContent=loaded?nf[b.dataset.f]:'—'});
+  const D=rows.filter(o=>!cerrado(vis(o))&&o.entrega==='delivery');
+  for(const [k] of EST){const x=D.filter(o=>estado(vis(o))===k);$('n_'+k).textContent=loaded?x.length:'';pintar($('l_'+k),x,envio,loaded?'Ninguno':wait)}
+  const S=rows.reduce((t,o)=>t+ent(o.simple),0),B=rows.reduce((t,o)=>t+ent(o.doble),0),c=set2('chuleta'),h=set2('chorizo'),v=x=>loaded&&x!==null?fmt(x):'—';
+  [[S,c&&S*c[0],h&&S*h[0]],[B,c&&B*c[1],h&&B*h[1]],[S+B,c&&S*c[0]+B*c[1],h&&S*h[0]+B*h[1]]].forEach((r,i)=>r.forEach((x,j)=>$('t'+i+j).textContent=v(x)));
+  $('aviso').hidden=!(cfgLoaded&&!(c&&h));
+  const p=suma(pag,'precio'),t=suma(rows,'precio');$('bpag').textContent=loaded?bs(pag):'—';$('bno').textContent=loaded?bs(no):'—';$('btot').textContent=loaded?bs(rows):'—';$('barra').style.width=t?100*p/t+'%':'0';
+  $('pfalta').textContent=loaded?platos(f):'—';$('pok').textContent=loaded?platos(rows)-platos(f):'—';
+}
+function ver(){const t=['pedidos','conteo','delivery'].includes(location.hash.slice(1))?location.hash.slice(1):'pedidos';
+  for(const s of ['pedidos','conteo','delivery'])$(s).hidden=s!==t;
+  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+addEventListener('hashchange',()=>{ver();scrollTo(0,0)});
+
+function formUI(){
+  $('fdel').hidden=entrega!=='delivery';
+  document.querySelectorAll('[data-ent]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ent===entrega));
+  $('pagado').setAttribute('aria-pressed',pago);$('pagado').textContent=pago?'Ya pagó':'Todavía no pagó';
+  $('ftitle').textContent=editId?'Editar pedido':'Nuevo pedido';$('save').textContent=editId?'Guardar cambios':'Guardar pedido';$('borrar').hidden=!editId}
+const abrir=()=>{if(!$('dlg').open)$('dlg').showModal();guardaHot()},cerrar=()=>$('dlg').close();
+function ferr(t){$('ferr').hidden=!t;$('ferr').textContent=t||''}
+function limpiar(){for(const i of TXT)$(i).value=i==='simple'||i==='doble'?0:'';entrega='recojo';pago=false;editId=null;orig=null;draft=newId();ferr('');formUI()}
+const leer=()=>({nombre:$('nombre').value.trim(),simple:ent($('simple').value),doble:ent($('doble').value),entrega,tel:$('tel').value.trim(),dir:$('dir').value.trim(),nota:$('nota').value.trim(),pagado:pago});
+function editar(o){editId=o.id;for(const i of TXT)$(i).value=o[i]??(i==='simple'||i==='doble'?0:'');entrega=o.entrega==='delivery'?'delivery':'recojo';pago=!!o.pagado;orig=leer();ferr('');formUI();abrir()}
+const listo=()=>{if(!db){alerta('Todavía no hay conexión con la lista. Entra con tu cuenta de Claude y espera a que diga "En vivo".');return false}return true};
+
+$('f').addEventListener('submit',async ev=>{ev.preventDefault();if(saving)return;
+  const v=leer();if(!v.nombre)return ferr('Escribe el nombre.');if(!v.simple&&!v.doble)return ferr('Agrega al menos un plato.');
+  if(!db)return ferr('Todavía no hay conexión con la lista. Espera a que diga "En vivo".');ferr('');saving=true;$('save').disabled=true;
+  try{
+    if(editId){const c={};for(const k in v)if(v[k]!==orig[k])c[k]=v[k];if(Object.keys(c).length)await db.doc('pedidos/'+editId).update(c)}
+    else await db.doc('pedidos/'+draft).set({...v,estado:'pendiente',creado:Date.now()});
+    limpiar();cerrar();aviso('Pedido guardado');
+  }catch(e){ferr(fallo(e))}
+  saving=false;$('save').disabled=false});
+$('nuevo').onclick=()=>{if(editId)limpiar();abrir()};$('cancel').onclick=cerrar;
+$('dlg').onclose=()=>{if(editId)limpiar();guardaHot()};
+$('borrar').onclick=()=>{const o=rows.find(r=>r.id===editId);if(o)borrar(o)};
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{const i=$(b.dataset.step);i.value=Math.max(0,ent(i.value)+ +b.dataset.d);guardaHot()});
+document.querySelectorAll('[data-ent]').forEach(b=>b.onclick=()=>{entrega=b.dataset.ent;formUI();guardaHot()});
+$('pagado').onclick=()=>{pago=!pago;formUI();guardaHot()};
+$('q').oninput=pinta;
+$('fp').onclick=e=>{const b=e.target.closest('button');if(b){fPed=b.dataset.f;pinta()}};
+
+function aviso(t,undo){clearTimeout(toastT);$('toast').hidden=false;$('toast').firstElementChild.textContent=t;const b=$('toast').lastElementChild;b.hidden=!undo;b.onclick=()=>{$('toast').hidden=true;undo?.()};toastT=setTimeout(()=>$('toast').hidden=true,undo?6000:2500)}
+function escribir(id,fn){if(!listo())return Promise.resolve(false);
+  const t=(colas.get(id)||Promise.resolve()).then(()=>fn(db.doc('pedidos/'+id))).then(()=>{alerta('');return true},e=>{alerta(fallo(e));return false});
+  colas.set(id,t);t.then(()=>{if(colas.get(id)===t)colas.delete(id)});return t}
+function soltar(id){const h=fijo.get(id);if(!h)return;clearTimeout(h.t);fijo.delete(id);pinta();
+  const o=rows.find(r=>r.id===id);if(!o)return;const a={...o,...h.old};
+  if(!cerrado(a)&&cerrado(o))aviso(`${o.nombre} pasó a Cerrados`,()=>cambiar(o,h.old));else if(cerrado(a)&&!cerrado(o))aviso(`${o.nombre} volvió a Abiertos`)}
+// Marca al instante, deja ver el cambio y después mueve el pedido
+function cambiar(o,c,k){if(!listo())return;const id=o.id,n=(opt.get(id)?.n||0)+1;
+  if(k){const h=fijo.get(id)||{old:{estado:estado(o),pagado:!!o.pagado}};clearTimeout(h.t);h.k=k;fijo.set(id,h);
+    h.t=setTimeout(()=>{const x=rows.find(r=>r.id===id),mueve=x&&(estado(x)!==h.old.estado||cerrado(x)!==cerrado({...x,...h.old})||(fPed==='sinpagar'&&!!x.pagado!==h.old.pagado));
+      if(!mueve||matchMedia('(prefers-reduced-motion:reduce)').matches)return soltar(id);
+      document.querySelectorAll('.o').forEach(e=>{if(e.dataset.id===id&&e.offsetHeight){e.style.overflow='hidden';e.animate([{height:e.offsetHeight+'px',minHeight:0,opacity:1},{height:0,minHeight:0,paddingBlock:0,opacity:0}],{duration:280,easing:'ease-in'}).onfinish=()=>e.style.overflow=''}});
+      h.t=setTimeout(()=>soltar(id),270)},900)}
+  opt.set(id,{n,c:{...opt.get(id)?.c,...c}});mezcla();pinta();
+  escribir(id,d=>d.update(c)).then(ok=>{if(!ok){opt.delete(id);clearTimeout(fijo.get(id)?.t);fijo.delete(id)}else if(opt.get(id)?.n===n)opt.delete(id);mezcla();pinta()})}
+function accion(e){const b=e.target.closest('[data-a]');if(!b)return;const o=rows.find(r=>r.id===b.closest('.o').dataset.id);if(!o)return;
+  const a=b.dataset.a;
+  if(a==='edit')editar(o);
+  const c=a==='pago'?{pagado:!o.pagado}:a==='ent'?{estado:estado(o)==='enviado'?'pendiente':'enviado'}:a==='est'&&estado(o)!==b.dataset.e?{estado:b.dataset.e}:null;
+  if(c)cambiar(o,c,a);
+}
+async function borrar(o){if(await escribir(o.id,d=>d.delete())){cerrar();const {id,...copia}=o;aviso(`Se borró el pedido de ${o.nombre}`,()=>escribir(id,d=>d.set(copia)))}else ferr('No se pudo borrar. Intenta otra vez.')}
+$('lp').onclick=accion;$('delivery').onclick=accion;
+
+const llenaCfg=()=>{if(!cfgDirty)for(const [p,n] of [['s','simple'],['d','doble']])for(const k of CF)$(p+'_'+k).value=cfg?.[n]?.[k]??''};
+$('cfg').oninput=()=>{cfgDirty=true;$('cmsg').textContent='';guardaHot()};
+$('cfg').addEventListener('submit',async ev=>{ev.preventDefault();if(!listo())return;if(!cfgLoaded){$('cmsg').textContent='Espera a que carguen los datos.';return}
+  const g=p=>Object.fromEntries(CF.map(k=>[k,$(p+'_'+k).value===''?null:num($(p+'_'+k).value)]));
+  $('csave').disabled=true;try{await db.doc('config/platos').set({simple:g('s'),doble:g('d')});cfgDirty=false;$('cmsg').textContent='Guardado.';guardaHot()}catch(e){$('cmsg').textContent=fallo(e)}$('csave').disabled=false});
+
+const foto=()=>({v:Object.fromEntries(TXT.map(i=>[i,$(i).value])),entrega,pago,editId,orig,draft,abierto:$('dlg').open,c:cfgDirty?Object.fromEntries(['s','d'].flatMap(p=>CF.map(k=>[p+'_'+k,$(p+'_'+k).value]))):null});
+const guardaHot=()=>{try{window.claude?.hot?.snapshot(foto)}catch{}};
+$('f').addEventListener('input',guardaHot);
+function arranca(d){
+  if(d?.v){for(const i of TXT)if(i in d.v)$(i).value=d.v[i];entrega=d.entrega||'recojo';pago=!!d.pago;editId=d.editId||null;orig=d.orig||null;draft=d.draft||draft;if(d.c){cfgDirty=true;for(const k in d.c)$(k).value=d.c[k]}}
+  formUI();ver();pinta();if(d?.abierto)abrir();guardaHot();conecta()}
+async function conecta(){
+  timer=setTimeout(()=>{$('live').textContent='Sin conexión';alerta('No se puede cargar la lista todavía. Revisa tu internet y que hayas entrado con tu cuenta de Claude.')},10000);
+  db=window.claude?.use?await window.claude.use('db'):null;
+  if(!db){clearTimeout(timer);$('live').textContent='Sin acceso';alerta('Para ver y anotar pedidos, entra con tu cuenta de Claude y pide que te inviten como Editor.');return}
+  const err=e=>{clearTimeout(timer);$('live').textContent='Sin conexión';alerta('Se cortó la conexión con la lista. Vuelve a abrir la página.')};
+  db.collection('pedidos').onSnapshot(s=>{
+    base=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>num(b.creado)-num(a.creado));mezcla();
+    if(!s.metadata.fromCache){clearTimeout(timer);loaded=true;$('live').textContent='En vivo';if($('msg').textContent.includes('cargar la lista'))alerta('')}
+    else{if(rows.length)loaded=true;$('live').textContent='Reconectando…'}
+    pinta()},err);
+  db.doc('config/platos').onSnapshot(s=>{if(s.exists)cfg=s.data();else if(!s.metadata.fromCache)cfg=null;if(!s.metadata.fromCache)cfgLoaded=true;llenaCfg();pinta()},err);
+}
+const hot=window.claude?.hot;hot?.ready?hot.ready(arranca):arranca(hot?.data??{});
+}
+</script>
+</body>
+</html>

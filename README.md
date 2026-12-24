@@ -29,7 +29,7 @@ Página para llevar los pedidos de la venta de kjaras del sábado 26 de diciembr
 ## Publicar en Cloudflare
 
 1. En Cloudflare, entrar a **Workers & Pages**, elegir **Create application** y luego **Import a repository**.
-2. Elegir este repositorio, dejar el nombre `kjaras-sarita` y hacer deploy. La base de datos y las tablas se crean solas.
+2. Elegir este repositorio, dejar el nombre `kjaras-sarita` y hacer deploy. Usa la base de datos D1 indicada en `wrangler.jsonc` (en otra cuenta hay que cambiar el `database_id`). Las tablas se crean solas.
 3. Abrir el enlace `workers.dev` apenas termine: la primera persona que entra crea el PIN del equipo (de 4 a 8 números).
 4. Si hay una copia de pedidos, cargarla en **Conteo > Respaldo**.
 

@@ -30,14 +30,15 @@ Página para llevar los pedidos de la venta de kjaras del sábado 26 de diciembr
 
 1. En Cloudflare, entrar a **Workers & Pages**, elegir **Create application** y luego **Import a repository**.
 2. Elegir este repositorio, dejar el nombre `kjaras-sarita` y hacer deploy. Usa la base de datos D1 indicada en `wrangler.jsonc` (en otra cuenta hay que cambiar el `database_id`). Las tablas se crean solas.
-3. Abrir el enlace `workers.dev` apenas termine: la primera persona que entra crea el PIN del equipo (de 4 a 8 números).
-4. Si hay una copia de pedidos, cargarla en **Conteo > Respaldo**.
+3. En la consola de la base de datos D1, poner el PIN del equipo (de 4 a 8 números) en lugar de `0000`:
 
-Para cambiar el PIN, ejecutar esto en la consola de la base de datos D1 y volver a abrir la página:
+   ```sql
+   INSERT INTO ajustes (nombre, valor) VALUES ('pin', '0000')
+   ON CONFLICT (nombre) DO UPDATE SET valor = excluded.valor;
+   ```
 
-```sql
-DELETE FROM ajustes WHERE nombre = 'pin';
-```
+   Lo mismo sirve para cambiarlo después. Si la tabla no existe todavía, abrir la página una vez para que se cree.
+4. Abrir el enlace `workers.dev` y entrar con el PIN. Si hay una copia de pedidos, cargarla en **Conteo > Respaldo**.
 
 Cada cambio en `main` se publica solo.
 

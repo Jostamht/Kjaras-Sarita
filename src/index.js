@@ -37,13 +37,7 @@ export default {
     try {
       await crearTablas(env.DB);
       const guardado = (await env.DB.prepare("SELECT valor FROM ajustes WHERE nombre = 'pin'").first())?.valor;
-      if (pathname === "/api/pin" && req.method === "POST") { // Solo funciona la primera vez
-        const { pin } = await req.json().catch(() => ({}));
-        if (!/^\d{4,8}$/.test(pin)) return json({ error: "datos" }, 400);
-        const r = await env.DB.prepare("INSERT INTO ajustes (nombre, valor) VALUES ('pin', ?) ON CONFLICT DO NOTHING").bind(pin).run();
-        return r.meta.changes ? json({ ok: true }) : json({ error: "pin" }, 401);
-      }
-      if (!guardado) return json({ error: "sin_pin" }, 409);
+      if (!guardado) return json({ error: "sin_pin" }, 409); // El PIN se pone desde la consola de D1
       const error = await revisarPin(req, env, guardado);
       if (error) return error;
       if (pathname === "/api/datos" && req.method === "GET") {

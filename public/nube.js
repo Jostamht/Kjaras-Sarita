@@ -1,7 +1,7 @@
 // Conecta la página con la API de Cloudflare: PIN, actualización cada 4 segundos y respaldo.
 {
   const CADA = 4000, LLAVE = "kjaras-pin";
-  let pin = "", crear = false, S = {}, listo = false, fallando = false, escribiendo = 0, vuelta = 0, leyendo = false, reloj;
+  let pin = "", S = {}, listo = false, fallando = false, escribiendo = 0, vuelta = 0, leyendo = false, reloj;
   try { pin = localStorage.getItem(LLAVE) || ""; } catch {}
   const $ = (i) => document.getElementById(i);
   const oyentes = new Set(), avisar = () => oyentes.forEach((f) => f());
@@ -15,7 +15,7 @@
     const { error } = await r.json().catch(() => ({}));
     if (error === "pin") pedirPin(pin ? "Ese PIN no es correcto." : "");
     if (error === "bloqueado") pedirPin("Demasiados intentos. Espera 15 minutos.");
-    if (error === "sin_pin") pedirPin("", true);
+    if (error === "sin_pin") pedirPin("Falta poner el PIN en la base de datos.");
     throw { code: r.status === 404 ? "invalid_argument" : "unavailable", acceso: [401, 409, 429].includes(r.status) };
   }
 
@@ -59,27 +59,19 @@
 
   const dlg = document.createElement("dialog");
   dlg.id = "entrar";
-  dlg.innerHTML = `<form style="display:grid;gap:16px;padding:24px"><h2 id="tpin"></h2><label for="pin"><span id="lpin"></span><input id="pin" type="text" inputmode="numeric" autocomplete="off" pattern="[0-9]{4,8}" maxlength="8" title="De 4 a 8 números" required style="font-size:24px;letter-spacing:.2em"></label><p id="epin" class="ojo" role="alert"></p><button class="go" id="bpin"></button></form>`;
+  dlg.innerHTML = `<form style="display:grid;gap:16px;padding:24px"><h2>Entrar a la lista</h2><label for="pin">PIN del equipo<input id="pin" type="text" inputmode="numeric" autocomplete="off" pattern="[0-9]{4,8}" maxlength="8" title="De 4 a 8 números" required style="font-size:24px;letter-spacing:.2em"></label><p id="epin" class="ojo" role="alert"></p><button class="go" id="bpin">Entrar</button></form>`;
   const estilo = document.createElement("style");
   estilo.textContent = "#entrar{margin:auto;width:min(92%,380px);height:fit-content;border-radius:6px}";
   document.head.append(estilo);
   document.body.append(dlg);
   dlg.addEventListener("cancel", (e) => e.preventDefault());
-  const pedirPin = (t, nuevo = false) => {
-    crear = nuevo;
-    $("tpin").textContent = nuevo ? "Crear el PIN" : "Entrar a la lista";
-    $("lpin").textContent = nuevo ? "Elige de 4 a 8 números para el equipo" : "PIN del equipo";
-    $("bpin").textContent = nuevo ? "Guardar PIN" : "Entrar";
+  const pedirPin = (t) => {
     $("epin").textContent = t;
     if (!dlg.open) { $("pin").value = ""; dlg.showModal(); }
   };
-  dlg.querySelector("form").addEventListener("submit", async (e) => {
+  dlg.querySelector("form").addEventListener("submit", (e) => {
     e.preventDefault();
     pin = $("pin").value.trim();
-    if (crear) {
-      try { await pedir("pin", "POST", { pin }); }
-      catch (x) { if (!x.acceso) $("epin").textContent = "No se guardó. Intenta otra vez."; return; }
-    }
     try { localStorage.setItem(LLAVE, pin); } catch {}
     dlg.close();
     leer();

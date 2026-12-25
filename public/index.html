@@ -71,7 +71,7 @@ main{padding-block:20px 60px;min-height:100vh}
 #fp button[aria-pressed=true]{color:var(--ink);border-color:var(--org);font-weight:700}#fp b{display:block;font-size:24px;font-weight:700}
 @media(max-width:699px){#fp{flex:1 1 100%;justify-content:space-between;gap:4px}#fp button{font-size:13px;font-weight:600!important}}
 .recuerda{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border:2px solid var(--org);border-radius:4px;background:#FFFDF9;color:var(--org);font-size:15px;font-weight:700;text-decoration:none;transition:transform .1s}.recuerda:active{transform:scale(.95)}
-.rp{grid-column:1/-1;margin:4px 0 8px;display:grid;gap:6px;justify-items:start}@media(min-width:860px){.rp{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center}}.mapa{display:inline-flex;align-items:center;min-height:44px;margin-left:8px;font-weight:700}
+.rp{grid-column:1/-1;margin:4px 0 8px;display:grid;gap:6px;justify-items:start}@media(min-width:860px){.rp{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center}}.mapa{display:inline-flex;align-items:center;min-height:44px;margin-left:8px;font-weight:700}.mapa+.mapa{margin-left:18px}.mapa:first-child{margin-left:0}
 .hora{display:inline-block;margin-right:4px;padding:0 7px;border-radius:4px;background:#FFFDF9;box-shadow:inset 0 0 0 1px var(--soft);font-weight:700;font-variant-numeric:tabular-nums}
 .tipos{display:flex;flex-wrap:wrap;gap:6px}.tipo{display:inline-flex;align-items:center;gap:7px;padding:3px 10px;border-radius:4px;background:#8A5641;color:#FFF3E3;font-weight:700;font-size:15px;line-height:1.3}
 .cu{display:inline-flex;align-items:center;gap:7px;margin-right:10px;font-size:18px;font-weight:600}.cu,#fp b{font-variant-numeric:normal}.tipo.d{background:#4A1410}
@@ -239,15 +239,15 @@ function tarjeta(o){const d=o.entrega==='delivery',e=estado(o);
   return `<div class="cli"><h3>${verHora(o)}${esc(o.nombre)}</h3>${o.nota?`<p class="soft">${esc(o.nota)}</p>`:''}</div><div class="pl">${tipos(o)}</div>${precio(o)}<div class="pg">${caja('pago',!!o.pagado,'Ya pagó','Falta cobrar','ok','due')}</div><div class="en">${caja('ent',e==='enviado',d?'Ya se envió':'Ya recogió',d?'Falta enviar':'Falta que recoja','fin','pend')}</div><button class="txt ed" data-k="edit" data-a="edit" aria-label="Editar pedido de ${esc(o.nombre)}">Editar</button>${d||recordar(o)?`<div class="rp">${d?datos(o):''}${recordar(o)}</div>`:''}`}
 function wa(t,txt='WhatsApp',msg=''){const c=msg?'recuerda':'wa',ic=msg?'':'<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>';let d=String(t||'').replace(/\D/g,'');if(d.length===8)d='591'+d;return d.length>=10?`<a href="https://wa.me/${d}${msg?'?text='+encodeURIComponent(msg):''}" target="_blank" rel="noopener" class="${c}">${ic}${txt}</a>`:''}
 const recordar=o=>o.pagado?'':wa(o.tel,'Recordar pago',`Hola ${String(o.nombre||'').trim()}, te escribimos por tu pedido de kjaras para el sábado 26: ${cant(o)}. El total es ${bs([o])}. Puedes pagar con el QR y mandarnos el comprobante por aquí. ¡Muchas gracias!`);
-// En Android, geo: deja elegir la app (Maps, Uber, PedidosYa...). En los demás abre Google Maps
+// Google Maps abre siempre el link original. "Otra app" (PedidosYa, Uber...) solo sale en Android y si se conoce el punto exacto
 const DEMAPS=/^https:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|(www\.|maps\.)?google\.(com|com\.bo|bo))\//;
 // Las dos ventanas son iguales; solo cambian las palabras
 const TEXTO={recoger:{tab:['Falta que recojan','Ya recogieron','Falta cobrar'],que:['Clientes que todavía no vinieron a recoger.','Clientes que ya se llevaron su pedido.','Clientes que recogen y todavía no pagaron.'],nada:['No falta que recoja nadie.','Todavía no recogió nadie.','Ya pagaron todos los que recogen.'],si:'Ya recogió',no:'Falta que recoja'},
 delivery:{tab:['Falta enviar','Ya se enviaron','Falta cobrar'],que:['Pedidos que todavía no se enviaron.','Pedidos que ya salieron.','Deliverys que todavía no pagaron.'],nada:['No falta enviar ninguno.','Todavía no se envió ninguno.','Ya pagaron todos los deliverys.'],si:'Ya se envió',no:'Falta enviar'}};
 const TABS=['falta','entregados','sinpagar'],enDel=()=>location.hash==='#delivery',txt=o=>TEXTO[esDel(o)?'delivery':'recoger'];
-const mapa=o=>{const link=DEMAPS.test(o.mapa||'')?o.mapa:'',p=/^-?[\d.]+,-?[\d.]+$/.test(o.punto||'')?o.punto:'',t=p||o.lugar||(link?'':o.dir&&o.dir+', La Paz, Bolivia');
-  if(!link&&!t)return '';const q=encodeURIComponent(t||''),geo=t&&/Android/i.test(navigator.userAgent);
-  return ` <a class="mapa" ${geo?`href="geo:${p||'0,0'}?q=${q}"`:`href="${esc(link||'https://www.google.com/maps/search/?api=1&query='+q)}" target="_blank" rel="noopener"`}>Abrir ubicación</a>`};
+const mapa=o=>{const link=DEMAPS.test(o.mapa||'')?o.mapa:'',p=/^-?[\d.]+,-?[\d.]+$/.test(o.punto||'')?o.punto:'',t=p||(o.dir?o.dir+', La Paz, Bolivia':'');
+  if(!link&&!t)return '';
+  return ` <a class="mapa" href="${esc(link||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(t))}" target="_blank" rel="noopener">Ver en Google Maps</a>${p&&/Android/i.test(navigator.userAgent)?` <a class="mapa" href="geo:${p}?q=${p}">Otra app</a>`:''}`};
 // Guarda el punto exacto junto con el link
 async function ubicar(v){v.punto='';v.lugar='';if(!v.mapa)return '';
   const c=v.mapa.match(/^(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)$/);if(c){v.punto=c[1]+','+c[2];return ''}

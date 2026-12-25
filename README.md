@@ -26,6 +26,7 @@ Página para llevar los pedidos de la venta de kjaras del sábado 26 de diciembr
 - `public/kjaras.jpg`: foto del encabezado.
 - `public/vista.jpg`: imagen que aparece al compartir el enlace.
 - `src/index.js`: API en Cloudflare Workers.
+- `src/mapa.js`: saca la ubicación de los links de Google Maps.
 - `wrangler.jsonc`: configuración de Cloudflare, con la base de datos D1.
 
 ## Publicar en Cloudflare

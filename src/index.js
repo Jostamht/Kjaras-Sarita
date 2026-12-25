@@ -1,4 +1,6 @@
 // API de la lista. Los archivos de public/ los sirve Cloudflare directamente.
+import { esDeMaps, resolver } from "./mapa.js";
+
 const RUTA = /^\/api\/doc\/((?:pedidos|gastos)\/[\w-]{1,60}|config\/platos)$/;
 const MAX_FALLOS = 10, BLOQUEO = 15 * 60 * 1000;
 let tablas;
@@ -48,6 +50,11 @@ export default {
       if (pathname === "/api/datos" && req.method === "GET") {
         const { results } = await env.DB.prepare("SELECT ruta, datos FROM docs").all();
         return json(Object.fromEntries(results.map((r) => [r.ruta, JSON.parse(r.datos)])));
+      }
+      if (pathname === "/api/punto" && req.method === "POST") {
+        const { link } = await req.json().catch(() => ({}));
+        if (typeof link !== "string" || link.length > 3000 || !esDeMaps(link)) return json({ error: "datos" }, 400);
+        return json(await resolver(link).catch(() => ({ punto: "", lugar: "" })));
       }
       const ruta = pathname.match(RUTA)?.[1];
       if (!ruta) return json({ error: "ruta" }, 404);

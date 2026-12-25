@@ -114,6 +114,7 @@
     $("subir").disabled = false;
   };
 
+  window.buscarPunto = (link) => pedir("punto", "POST", { link });
   window.claude = { use: async (n) => (n === "db" ? db : null) };
   leer();
 }

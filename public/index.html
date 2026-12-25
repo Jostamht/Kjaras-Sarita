@@ -93,6 +93,7 @@ button{transition:transform .1s}button:active{transform:scale(.95)}
   <input id="q" type="search" placeholder="Buscar nombre o teléfono" aria-label="Buscar"></div>
   <div class="hd" aria-hidden="true"><span>Cliente</span><span>Platos</span><span class="r">Total</span><span>Pago</span><span>Entrega</span><span></span></div>
   <div id="lp" class="lista"></div>
+  <div id="bya" hidden><h2 class="due">Entregado, falta cobrar <span id="nya"></span></h2><div id="ly" class="lista"></div></div>
 </section>
 
 <style>
@@ -102,7 +103,8 @@ thead th{font-weight:600;font-size:14px;color:var(--soft)}tbody th{font-weight:6
 .tt th,.tt td{font-weight:700}.tt td{font-size:24px}tfoot th,tfoot td{background:var(--yel);color:#4A1410;border:0;font-weight:700}tfoot td{font-size:clamp(32px,9vw,52px);font-weight:900;line-height:1.1}
 .sub{margin:36px 0 12px}
 #pista{height:26px;background:#D9581F;border-radius:3px;overflow:hidden}#barra{height:100%;width:0;background:#4C8A3F}
-.par{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin-top:10px}.par b{display:block;font-size:22px;font-weight:700}.par div:nth-child(2){text-align:right}
+.ent b{font-size:19px}#bya{margin-top:26px}#bya h2{display:flex;justify-content:space-between;padding:10px 12px;border-radius:4px;background:var(--f);color:var(--c)}
+.par{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin-top:10px}.par b{display:block;font-size:22px;font-weight:700}.par div:nth-child(2){text-align:right}.par.ent div{text-align:left}
 details{margin-top:36px;border-top:1px solid var(--line)}summary{padding-block:14px;font-weight:700;cursor:pointer}
 #cfg{max-width:460px;display:grid;gap:14px}.rec{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(2,minmax(0,1fr));gap:8px 12px;align-items:center}.rec input{text-align:center}
 </style>
@@ -116,7 +118,7 @@ details{margin-top:36px;border-top:1px solid var(--line)}summary{padding-block:1
   <div id="pista"><div id="barra"></div></div>
   <div class="par"><div style="color:#285F28;font-weight:700">Pagado<b id="bpag">—</b></div><div class="ojo">Por cobrar<b id="bno">—</b></div></div>
   <h2 class="sub">Entrega</h2>
-  <div class="par"><div>Platos entregados<b id="pok">—</b></div><div>Platos por entregar<b id="pfalta">—</b></div></div>
+  <div class="par ent"><div>Entregados<b id="pok">—</b><span id="pdet" class="soft"></span></div><div>Por entregar<b id="pfalta">—</b></div></div>
   <details><summary>Cambiar precios y qué lleva cada plato</summary>
   <form id="cfg" autocomplete="off"><div class="rec">
       <span></span><b>Simple</b><b>Doble</b>
@@ -259,7 +261,9 @@ function pinta(){
   const A=rows.filter(o=>!cerrado(o)),C=rows.filter(cerrado),busca=o=>!q||`${o.nombre||''} ${o.tel||''}`.toLowerCase().includes(q),enC=q&&fPed!=='cerrados'?C.filter(busca).length:0;
   const pasa={todos:o=>!cerrado(o),sinpagar:o=>!o.pagado,falta:o=>estado(o)!=='enviado',cerrados:cerrado}[fPed],ya=o=>estado(vis(o))==='enviado';
   $('lp').classList.toggle('cer',fPed==='cerrados');
-  pintar($('lp'),rows.filter(o=>pasa(vis(o))&&busca(o)).sort((a,b)=>ya(a)-ya(b)||porHora(a,b)),tarjeta,!loaded?wait:!rows.length?'Todavía no hay pedidos. Anota el primero.':enC?`No está aquí. Hay ${enC} en Cerrados.`:q?'Ningún pedido coincide.':{todos:'Todos los pedidos están cerrados.',sinpagar:'Todo está cobrado.',falta:'Todo está entregado.',cerrados:'Todavía no hay pedidos cerrados. Llegan aquí cuando están pagados y entregados.'}[fPed]);
+  const L=rows.filter(o=>pasa(vis(o))&&busca(o)).sort(porHora),Y=fPed==='cerrados'?[]:L.filter(ya);
+  $('bya').hidden=!Y.length;$('nya').textContent=Y.length;pintar($('ly'),Y,tarjeta,'Ninguno');
+  pintar($('lp'),fPed==='cerrados'?L:L.filter(o=>!ya(o)),tarjeta,Y.length?'No hay más pedidos aquí.':!loaded?wait:!rows.length?'Todavía no hay pedidos. Anota el primero.':enC?`No está aquí. Hay ${enC} en Cerrados.`:q?'Ningún pedido coincide.':{todos:'Todos los pedidos están cerrados.',sinpagar:'Todo está cobrado.',falta:'Todo está entregado.',cerrados:'Todavía no hay pedidos cerrados. Llegan aquí cuando están pagados y entregados.'}[fPed]);
   const nf={todos:A.length,sinpagar:no.length,falta:f.length,cerrados:C.length};
   document.querySelectorAll('#fp button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.f===fPed);b.firstElementChild.textContent=loaded?nf[b.dataset.f]:'—'});
   const D=rows.filter(o=>o.entrega==='delivery').sort(porHora);
@@ -269,7 +273,8 @@ function pinta(){
   $('aviso').hidden=!(cfgLoaded&&!(c&&h));
   const p=suma(pag,'precio'),t=suma(rows,'precio');$('bpag').textContent=loaded?bs(pag):'—';$('bno').textContent=loaded?bs(no):'—';$('btot').textContent=loaded?bs(rows):'—';$('barra').style.width=t?100*p/t+'%':'0';
   pintaCuentas();
-  $('pfalta').textContent=loaded?platos(f):'—';$('pok').textContent=loaded?platos(rows)-platos(f):'—';
+  const E=rows.filter(o=>estado(o)==='enviado'),cu=l=>`${l.length} ${l.length===1?'pedido':'pedidos'} (${platos(l)} ${platos(l)===1?'plato':'platos'})`,nd=E.filter(o=>o.entrega==='delivery').length;
+  $('pfalta').textContent=loaded?cu(f):'—';$('pok').textContent=loaded?cu(E):'—';$('pdet').textContent=loaded&&E.length?`${E.length-nd} ${E.length-nd===1?'recogido':'recogidos'}, ${nd} por delivery`:'';
 }
 function ver(){const t=['pedidos','conteo','delivery','cuentas'].includes(location.hash.slice(1))?location.hash.slice(1):'pedidos';document.body.dataset.ver=t;
   for(const s of ['pedidos','conteo','delivery','cuentas'])$(s).hidden=s!==t;
@@ -314,7 +319,7 @@ function escribir(id,fn){if(!listo())return Promise.resolve(false);
   colas.set(id,t);t.then(()=>{if(colas.get(id)===t)colas.delete(id)});return t}
 function soltar(id){const h=fijo.get(id);if(!h)return;clearTimeout(h.t);fijo.delete(id);pinta();
   const o=rows.find(r=>r.id===id);if(!o)return;const a={...o,...h.old};
-  if(!cerrado(a)&&cerrado(o))aviso(location.hash==='#delivery'?`${o.nombre}: entregado y pagado`:`${o.nombre} pasó a Cerrados`,()=>cambiar(o,h.old));else if(location.hash!=='#delivery'&&cerrado(a)&&!cerrado(o))aviso(`${o.nombre} volvió a Abiertos`)}
+  if(!cerrado(a)&&cerrado(o))aviso(location.hash==='#delivery'?`${o.nombre}: entregado y pagado`:`${o.nombre} pasó a Cerrados`,()=>cambiar(o,h.old));else if(estado(a)!=='enviado'&&estado(o)==='enviado')aviso(`${o.nombre}: entregado, falta cobrar`,()=>cambiar(o,h.old));else if(location.hash!=='#delivery'&&cerrado(a)&&!cerrado(o))aviso(`${o.nombre} volvió a Abiertos`)}
 // Marca al instante, deja ver el cambio y después mueve el pedido
 function cambiar(o,c,k){if(!listo())return;const id=o.id,n=(opt.get(id)?.n||0)+1;
   if(k){const h=fijo.get(id)||{old:{estado:estado(o),pagado:!!o.pagado}};clearTimeout(h.t);h.k=k;fijo.set(id,h);
@@ -331,7 +336,7 @@ function accion(e){const b=e.target.closest('[data-a]');if(!b)return;const o=row
   if(c)cambiar(o,c,a);
 }
 async function borrar(o){if(await escribir(o.id,d=>d.delete())){cerrar();const {id,...copia}=o;aviso(`Se borró el pedido de ${o.nombre}`,()=>escribir(id,d=>d.set(copia)))}else ferr('No se pudo borrar. Intenta otra vez.')}
-$('lp').onclick=accion;$('delivery').onclick=accion;
+$('lp').onclick=accion;$('ly').onclick=accion;$('delivery').onclick=accion;
 
 const llenaCfg=()=>{if(!cfgDirty)for(const [p,n] of [['s','simple'],['d','doble']])for(const k of CF)$(p+'_'+k).value=cfg?.[n]?.[k]??''};
 $('cfg').oninput=()=>{cfgDirty=true;$('cmsg').textContent='';guardaHot()};

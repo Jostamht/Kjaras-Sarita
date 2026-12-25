@@ -56,7 +56,7 @@ main{padding-block:20px 60px}
 @media(max-width:699px){nav .wrap{gap:6px}nav a{flex:1 1 auto;padding-inline:4px;font-size:15px}#nuevo{position:fixed;inset:auto 16px 16px;margin:0;min-height:54px;box-shadow:0 0 0 4px var(--bg)}main{padding-bottom:180px}}
 </style>
 <header><div class="wrap"><h1>KJARAS</h1><p id="live" role="status"></p></div></header>
-<nav aria-label="Secciones"><div class="wrap"><a href="#pedidos">Pedidos</a><a href="#delivery">Delivery</a><a href="#conteo">Conteo</a><a href="#cuentas">Cuentas</a><button id="nuevo" type="button">Nuevo pedido</button></div></nav>
+<nav aria-label="Secciones"><div class="wrap"><a href="#pedidos">Pedidos</a><a href="#conteo">Conteo</a><a href="#cuentas">Cuentas</a><button id="nuevo" type="button">Nuevo pedido</button></div></nav>
 <div id="msg" role="alert" hidden><p class="wrap"></p></div>
 <main class="wrap">
 
@@ -88,9 +88,10 @@ button{transition:transform .1s}button:active{transform:scale(.95)}
 .cli{grid-area:cli}.pl{grid-area:pl}.tot{grid-area:tot;white-space:nowrap;justify-self:end}.pg{grid-area:pg}.en{grid-area:en;font-size:15px}.ed{grid-area:ed;justify-self:end}}.lista .o{row-gap:4px}@media(max-width:859px){.lista .chk,.lista .en a{font-size:14px;padding-inline:8px 10px}}
 @media(max-width:400px){.lista .o{column-gap:8px}}
 </style>
+<div id="cab"><h2 class="tsec">Pedidos</h2>
+  <div class="dos2" role="group" aria-label="Tipo de pedido"><a href="#pedidos">Para recoger<span id="nrec"></span></a><a href="#delivery">Para delivery<span id="ndel"></span></a></div></div>
 <section id="pedidos">
-  <h2 class="tsec">Pedidos</h2><p class="soft isec">Todos los pedidos: los que recogen y los que se envían.</p>
-  <div class="bar"><div id="fp" role="group" aria-label="Ver pedidos"><button data-f="falta"><b></b>Por entregar</button><button data-f="entregados"><b></b>Entregados</button><button data-f="sinpagar"><b></b>Por cobrar</button></div>
+  <div class="bar"><div id="fp" role="group" aria-label="Ver pedidos"><button data-f="falta"><b></b>Falta que recojan</button><button data-f="entregados"><b></b>Ya recogieron</button><button data-f="sinpagar"><b></b>Falta cobrar</button></div>
   <input id="q" type="search" placeholder="Buscar nombre o teléfono" aria-label="Buscar"></div>
   <p id="que" class="soft"></p>
   <div class="hd" aria-hidden="true"><span>Cliente</span><span>Platos</span><span class="r">Total</span><span>Pago</span><span>Entrega</span><span></span></div>
@@ -105,7 +106,7 @@ thead th{font-weight:600;font-size:14px;color:var(--soft)}tbody th{font-weight:6
 .tt th,.tt td{font-weight:700}.tt td{font-size:24px}tfoot th,tfoot td{background:var(--yel);color:#4A1410;border:0;font-weight:700}tfoot td{font-size:clamp(32px,9vw,52px);font-weight:900;line-height:1.1}
 .sub{margin:36px 0 12px}
 #pista{height:26px;background:#D9581F;border-radius:3px;overflow:hidden}#barra{height:100%;width:0;background:#4C8A3F}
-.ent b{font-size:19px}#delivery .exp{padding:8px 12px 0}.tsec{font-size:28px;font-weight:900;line-height:1.1;letter-spacing:-.01em}.isec{margin:4px 0 16px}#delivery .todo{grid-column:1/-1}#delivery .todo .isec{margin-bottom:0}#que{margin:0 0 12px}.blo+.blo{margin-top:26px}#blp[hidden]+.blo{margin-top:0}.blo h2{display:flex;justify-content:space-between;padding:10px 12px;border-radius:4px;background:var(--f);color:var(--c)}
+.ent b{font-size:19px}#delivery .exp{padding:8px 12px 0}.tsec{font-size:28px;font-weight:900;line-height:1.1;letter-spacing:-.01em}.dos2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 22px;max-width:640px}.dos2 a{padding:12px 14px;border:2px solid var(--line);border-radius:6px;background:#FFFDF9;color:var(--soft);font-size:18px;font-weight:700;line-height:1.25;text-decoration:none;transition:transform .1s}.dos2 a:active{transform:scale(.97)}.dos2 span{display:block;font-size:14px;font-weight:600}.dos2 a[aria-current]{background:#4A1410;border-color:#4A1410;color:#FFF3E3}#que{margin:0 0 12px}.blo+.blo{margin-top:26px}#blp[hidden]+.blo{margin-top:0}.blo h2{display:flex;justify-content:space-between;padding:10px 12px;border-radius:4px;background:var(--f);color:var(--c)}
 .par{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin-top:10px}.par b{display:block;font-size:22px;font-weight:700}.par div:nth-child(2){text-align:right}.par.ent div{text-align:left}
 details{margin-top:36px;border-top:1px solid var(--line)}summary{padding-block:14px;font-weight:700;cursor:pointer}
 #cfg{max-width:460px;display:grid;gap:14px}.rec{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(2,minmax(0,1fr));gap:8px 12px;align-items:center}.rec input{text-align:center}
@@ -141,7 +142,6 @@ details{margin-top:36px;border-top:1px solid var(--line)}summary{padding-block:1
 .lista .o.ya,#delivery .o.ya{background:#E6D0B8;color:#6B4334;border-color:#D0B495;padding-inline:12px}#pedidos.fin .o.ya{background:none;color:inherit;border-color:var(--line)}
 </style>
 <section id="delivery" hidden>
-  <div class="todo"><p class="tsec" role="heading" aria-level="2">Delivery</p><p class="soft isec">Solo los pedidos que se envían, con teléfono y dirección.</p></div>
   <div><h2 class="prog">En progreso <span id="n_progreso"></span></h2><p class="soft exp">Todavía no se enviaron.</p><div id="l_progreso"></div></div>
   <div><h2 class="fin">Entregado <span id="n_entregado"></span></h2><p class="soft exp">Ya se enviaron y ya están pagados.</p><div id="l_entregado"></div></div>
   <div><h2 class="due">Entregado sin pago <span id="n_sinpago"></span></h2><p class="soft exp">Ya se enviaron, pero falta cobrar.</p><div id="l_sinpago"></div></div>
@@ -263,17 +263,18 @@ function pinta(){
   const q=$('q').value.trim().toLowerCase(),wait='Cargando pedidos…',no=rows.filter(o=>!o.pagado),f=rows.filter(o=>estado(o)!=='enviado'),pag=rows.filter(o=>o.pagado);
   const E=rows.filter(o=>estado(o)==='enviado'),busca=o=>!q||`${o.nombre||''} ${o.tel||''}`.toLowerCase().includes(q),ya=o=>estado(vis(o))==='enviado',ent2=fPed==='entregados';
   // Cada pestaña dice qué muestra. Si hay dos grupos, cada uno lleva su título
-  const pasa={falta:o=>!ya(o),entregados:ya,sinpagar:o=>!vis(o).pagado}[fPed],abajo=o=>o.entrega==='delivery';
-  $('que').textContent={falta:'Pedidos que todavía no recogieron o que todavía no se enviaron.',entregados:'Pedidos que ya recogieron o que ya se enviaron.',sinpagar:'Pedidos que todavía no pagaron, entregados o no.'}[fPed];
+  const pasa={falta:o=>!ya(o),entregados:ya,sinpagar:o=>!vis(o).pagado}[fPed],abajo=ent2?o=>!!vis(o).pagado:ya,R=rows.filter(o=>o.entrega!=='delivery');
+  $('que').textContent={falta:'Clientes que todavía no vinieron a recoger.',entregados:'Clientes que ya se llevaron su pedido.',sinpagar:'Clientes que recogen y todavía no pagaron.'}[fPed];
   $('pedidos').classList.toggle('fin',ent2);
-  const L=rows.filter(o=>pasa(o)&&busca(o)).sort((a,b)=>(ent2?!!vis(a).pagado-!!vis(b).pagado:ya(a)-ya(b))||porHora(a,b)),X=L.filter(o=>!abajo(o)),Y=L.filter(abajo),otro=q&&!L.length?rows.filter(busca)[0]:null;
+  const L=R.filter(o=>pasa(o)&&busca(o)).sort(porHora),X=L.filter(o=>!abajo(o)),Y=L.filter(abajo),otro=q&&!L.length?rows.filter(busca)[0]:null;
   const tit=(id,cl,t,n)=>{$(id).className=cl;$(id).innerHTML=`${t} <span>${n}</span>`};
-  $('hlp').hidden=!X.length;$('blp').hidden=!X.length&&!!Y.length;$('bya').hidden=!Y.length;
-  const [g1,g2]={falta:['Para recoger','Para delivery'],entregados:['Ya recogidos','Ya enviados por delivery'],sinpagar:['Falta cobrar: los que recogen','Falta cobrar: delivery']}[fPed];
-  tit('hlp','pend',g1,X.length);tit('hya','prog',g2,Y.length);
+  $('hlp').hidden=fPed==='falta'||!X.length;$('blp').hidden=!X.length&&!!Y.length;$('bya').hidden=!Y.length;
+  const [c1,g1,c2,g2]=ent2?['due','Ya recogió, pero falta cobrar','ok','Ya recogió y ya pagó']:['pend','Falta que recoja y falta cobrar','due','Ya recogió, pero falta cobrar'];
+  tit('hlp',c1,g1,X.length);tit('hya',c2,g2,Y.length);
   pintar($('ly'),Y,tarjeta,'Ninguno');
-  pintar($('lp'),X,tarjeta,!loaded?wait:!rows.length?'Todavía no hay pedidos. Anota el primero.':otro?`${otro.nombre} está en ${estado(otro)==='enviado'?'Entregados':'Por entregar'}.`:q?'Ningún pedido coincide.':{falta:'Ya se entregó todo.',entregados:'Todavía no se entregó ningún pedido.',sinpagar:'Ya pagaron todos.'}[fPed]);
-  const nf={falta:f.length,entregados:E.length,sinpagar:no.length};
+  pintar($('lp'),X,tarjeta,!loaded?wait:!rows.length?'Todavía no hay pedidos. Anota el primero.':otro?`${otro.nombre} está en ${otro.entrega==='delivery'?'Para delivery':estado(otro)==='enviado'?'Ya recogieron':'Falta que recojan'}.`:q?'Ningún pedido coincide.':{falta:'No falta que recoja nadie.',entregados:'Todavía no recogió nadie.',sinpagar:'Ya pagaron todos los que recogen.'}[fPed]);
+  const cua=(l,t)=>loaded?(l.length?`${l.length===1?'Falta':'Faltan'} ${l.length} por ${t}`:'No falta ninguno'):'';$('nrec').textContent=cua(f.filter(o=>o.entrega!=='delivery'),'recoger');$('ndel').textContent=cua(f.filter(o=>o.entrega==='delivery'),'enviar');
+  const nf={falta:R.filter(o=>estado(o)!=='enviado').length,entregados:R.filter(o=>estado(o)==='enviado').length,sinpagar:R.filter(o=>!o.pagado).length};
   document.querySelectorAll('#fp button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.f===fPed);b.firstElementChild.textContent=loaded?nf[b.dataset.f]:'—'});
   const D=rows.filter(o=>o.entrega==='delivery').sort(porHora);
   for(const [k,va] of [['progreso',o=>estado(o)!=='enviado'],['entregado',cerrado],['sinpago',o=>estado(o)==='enviado'&&!o.pagado]]){const x=D.filter(o=>va(vis(o)));$('n_'+k).textContent=loaded?x.length:'';pintar($('l_'+k),x,envio,loaded?'Ninguno':wait)}
@@ -287,7 +288,9 @@ function pinta(){
 }
 function ver(){const t=['pedidos','conteo','delivery','cuentas'].includes(location.hash.slice(1))?location.hash.slice(1):'pedidos';document.body.dataset.ver=t;
   for(const s of ['pedidos','conteo','delivery','cuentas'])$(s).hidden=s!==t;
-  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+  const enP=t==='pedidos'||t==='delivery';$('cab').hidden=!enP;
+  document.querySelectorAll('.dos2 a').forEach(a=>a.hash==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+(enP?'pedidos':t)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
 addEventListener('hashchange',()=>{ver();scrollTo(0,0)});
 
 function formUI(){
@@ -311,10 +314,11 @@ $('f').addEventListener('submit',async ev=>{ev.preventDefault();if(saving)return
     if(editId){const c={};for(const k in v)if(v[k]!==orig[k])c[k]=v[k];if(Object.keys(c).length)await db.doc('pedidos/'+editId).update(c)}
     else await db.doc('pedidos/'+draft).set({...v,estado:'pendiente',creado:Date.now()});
     if(!editId){fPed='falta';pinta()}
+    if(!editId||v.entrega!==orig.entrega)location.hash=v.entrega==='delivery'?'delivery':'pedidos';
     limpiar();cerrar();aviso(ub==='sin'?'Pedido guardado. El link se abrirá en Google Maps.':'Pedido guardado');
   }catch(e){ferr(fallo(e))}
   saving=false;$('save').disabled=false});
-$('nuevo').onclick=()=>{if(editId)limpiar();abrir()};$('cancel').onclick=cerrar;
+$('nuevo').onclick=()=>{if(editId)limpiar();if(!$('nombre').value){entrega=location.hash==='#delivery'?'delivery':'recojo';formUI()}abrir()};$('cancel').onclick=cerrar;
 $('dlg').onclose=()=>{if(editId)limpiar();guardaHot()};
 $('borrar').onclick=()=>{const o=rows.find(r=>r.id===editId);if(o)borrar(o)};
 document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{const i=$(b.dataset.step);i.value=Math.max(0,ent(i.value)+ +b.dataset.d);guardaHot()});
@@ -331,7 +335,7 @@ function soltar(id){const h=fijo.get(id);if(!h)return;clearTimeout(h.t);fijo.del
   const o=rows.find(r=>r.id===id);if(!o)return;const a={...o,...h.old};
   const antes=estado(a)==='enviado',ahora=estado(o)==='enviado',des=()=>cambiar(o,h.old);
   if(!antes&&ahora)aviso(`${o.nombre}: entregado${o.pagado?' y ya pagado':', pero falta cobrar'}`,des);
-  else if(antes&&!ahora)aviso(`${o.nombre} volvió a Por entregar`,des);
+  else if(antes&&!ahora)aviso(`${o.nombre} volvió a ${o.entrega==='delivery'?'En progreso':'Falta que recojan'}`,des);
   else if(!a.pagado&&o.pagado)aviso(`${o.nombre}: ya pagó`,des)}
 // Marca al instante, deja ver el cambio y después mueve el pedido
 function cambiar(o,c,k){if(!listo())return;const id=o.id,n=(opt.get(id)?.n||0)+1;

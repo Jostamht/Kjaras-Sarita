@@ -1,5 +1,5 @@
 // API de la lista. Los archivos de public/ los sirve Cloudflare directamente.
-const RUTA = /^\/api\/doc\/(pedidos\/[\w-]{1,60}|config\/platos)$/;
+const RUTA = /^\/api\/doc\/((?:pedidos|gastos)\/[\w-]{1,60}|config\/platos)$/;
 const MAX_FALLOS = 10, BLOQUEO = 15 * 60 * 1000;
 let tablas;
 

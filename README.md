@@ -7,6 +7,7 @@ Página para llevar los pedidos de la venta de kjaras del sábado 26 de diciembr
 - **Pedidos:** lista por nombre, cantidad y tipo (Simple o Doble), con pago y entrega. Se divide en Abiertos, Por cobrar, Por entregar y Cerrados. Un pedido se cierra cuando está pagado y entregado.
 - **Delivery:** teléfono, dirección, botón de WhatsApp y estado (En progreso, Entregado, Entregado sin pago).
 - **Conteo:** total de platos, chuletas y chorizos, dinero pagado y por cobrar. Los precios y lo que lleva cada plato se cambian ahí mismo.
+- **Cuentas:** cada gasto con cantidad y monto. Los suma y los resta de lo cobrado para saber cuánto queda.
 
 ## Colores
 

@@ -86,7 +86,7 @@
 
   // Respaldo
   const caja = document.createElement("details");
-  caja.innerHTML = `<summary>Respaldo</summary><p class="soft" style="margin-bottom:12px">Guarda una copia de todos los pedidos, o carga una copia guardada.</p><div style="display:flex;flex-wrap:wrap;gap:10px"><button type="button" id="bajar">Descargar copia</button><button type="button" id="subir">Cargar copia</button></div><input id="copia" type="file" accept=".json" hidden><p id="mcopia" class="soft" role="status" style="margin-top:10px"></p>`;
+  caja.innerHTML = `<summary>Respaldo</summary><p class="soft" style="margin-bottom:12px">Guarda una copia de todos los pedidos y gastos, o carga una copia guardada.</p><div style="display:flex;flex-wrap:wrap;gap:10px"><button type="button" id="bajar">Descargar copia</button><button type="button" id="subir">Cargar copia</button></div><input id="copia" type="file" accept=".json" hidden><p id="mcopia" class="soft" role="status" style="margin-top:10px"></p>`;
   document.getElementById("conteo").append(caja);
   const di = (t) => ($("mcopia").textContent = t);
   $("bajar").onclick = () => {
@@ -103,10 +103,10 @@
     $("copia").value = "";
     if (!f) return;
     let l;
-    try { l = Object.entries(JSON.parse(await f.text())).filter(([k, v]) => /^(pedidos\/[\w-]{1,60}|config\/platos)$/.test(k) && v && typeof v === "object"); } catch {}
+    try { l = Object.entries(JSON.parse(await f.text())).filter(([k, v]) => /^((?:pedidos|gastos)\/[\w-]{1,60}|config\/platos)$/.test(k) && v && typeof v === "object"); } catch {}
     if (!l?.length) return di("Ese archivo no es una copia de los pedidos.");
-    const ya = l.filter(([k]) => k.startsWith("pedidos/") && k in S).length;
-    if (ya && !confirm(`${ya} pedidos de la copia ya están en la lista y se van a reemplazar. ¿Continuar?`)) return;
+    const ya = l.filter(([k]) => /^(pedidos|gastos)\//.test(k) && k in S).length;
+    if (ya && !confirm(`${ya} pedidos o gastos de la copia ya están en la lista y se van a reemplazar. ¿Continuar?`)) return;
     $("subir").disabled = true;
     let n = 0;
     try { for (const [k, v] of l) { await escribir(k, "PUT", v); di(`Cargando ${++n} de ${l.length}…`); } di("Copia cargada."); }

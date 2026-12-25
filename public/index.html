@@ -89,6 +89,7 @@ button{transition:transform .1s}button:active{transform:scale(.95)}
 @media(max-width:400px){.lista .o{column-gap:8px}}
 </style>
 <section id="pedidos">
+  <h2 class="tsec">Pedidos</h2><p class="soft isec">Todos los pedidos: los que recogen y los que se envían.</p>
   <div class="bar"><div id="fp" role="group" aria-label="Ver pedidos"><button data-f="falta"><b></b>Por entregar</button><button data-f="entregados"><b></b>Entregados</button><button data-f="sinpagar"><b></b>Por cobrar</button></div>
   <input id="q" type="search" placeholder="Buscar nombre o teléfono" aria-label="Buscar"></div>
   <p id="que" class="soft"></p>
@@ -104,7 +105,7 @@ thead th{font-weight:600;font-size:14px;color:var(--soft)}tbody th{font-weight:6
 .tt th,.tt td{font-weight:700}.tt td{font-size:24px}tfoot th,tfoot td{background:var(--yel);color:#4A1410;border:0;font-weight:700}tfoot td{font-size:clamp(32px,9vw,52px);font-weight:900;line-height:1.1}
 .sub{margin:36px 0 12px}
 #pista{height:26px;background:#D9581F;border-radius:3px;overflow:hidden}#barra{height:100%;width:0;background:#4C8A3F}
-.ent b{font-size:19px}#delivery .exp{padding:8px 12px 0}#que{margin:0 0 12px}.blo+.blo{margin-top:26px}#blp[hidden]+.blo{margin-top:0}.blo h2{display:flex;justify-content:space-between;padding:10px 12px;border-radius:4px;background:var(--f);color:var(--c)}
+.ent b{font-size:19px}#delivery .exp{padding:8px 12px 0}.tsec{font-size:28px;font-weight:900;line-height:1.1;letter-spacing:-.01em}.isec{margin:4px 0 16px}#delivery .todo{grid-column:1/-1}#delivery .todo .isec{margin-bottom:0}#que{margin:0 0 12px}.blo+.blo{margin-top:26px}#blp[hidden]+.blo{margin-top:0}.blo h2{display:flex;justify-content:space-between;padding:10px 12px;border-radius:4px;background:var(--f);color:var(--c)}
 .par{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin-top:10px}.par b{display:block;font-size:22px;font-weight:700}.par div:nth-child(2){text-align:right}.par.ent div{text-align:left}
 details{margin-top:36px;border-top:1px solid var(--line)}summary{padding-block:14px;font-weight:700;cursor:pointer}
 #cfg{max-width:460px;display:grid;gap:14px}.rec{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(2,minmax(0,1fr));gap:8px 12px;align-items:center}.rec input{text-align:center}
@@ -140,6 +141,7 @@ details{margin-top:36px;border-top:1px solid var(--line)}summary{padding-block:1
 .lista .o.ya,#delivery .o.ya{background:#E6D0B8;color:#6B4334;border-color:#D0B495;padding-inline:12px}#pedidos.fin .o.ya{background:none;color:inherit;border-color:var(--line)}
 </style>
 <section id="delivery" hidden>
+  <div class="todo"><p class="tsec" role="heading" aria-level="2">Delivery</p><p class="soft isec">Solo los pedidos que se envían, con teléfono y dirección.</p></div>
   <div><h2 class="prog">En progreso <span id="n_progreso"></span></h2><p class="soft exp">Todavía no se enviaron.</p><div id="l_progreso"></div></div>
   <div><h2 class="fin">Entregado <span id="n_entregado"></span></h2><p class="soft exp">Ya se enviaron y ya están pagados.</p><div id="l_entregado"></div></div>
   <div><h2 class="due">Entregado sin pago <span id="n_sinpago"></span></h2><p class="soft exp">Ya se enviaron, pero falta cobrar.</p><div id="l_sinpago"></div></div>
@@ -261,13 +263,14 @@ function pinta(){
   const q=$('q').value.trim().toLowerCase(),wait='Cargando pedidos…',no=rows.filter(o=>!o.pagado),f=rows.filter(o=>estado(o)!=='enviado'),pag=rows.filter(o=>o.pagado);
   const E=rows.filter(o=>estado(o)==='enviado'),busca=o=>!q||`${o.nombre||''} ${o.tel||''}`.toLowerCase().includes(q),ya=o=>estado(vis(o))==='enviado',ent2=fPed==='entregados';
   // Cada pestaña dice qué muestra. Si hay dos grupos, cada uno lleva su título
-  const pasa={falta:o=>!ya(o),entregados:ya,sinpagar:o=>!vis(o).pagado}[fPed],abajo=ent2?o=>!!vis(o).pagado:ya;
+  const pasa={falta:o=>!ya(o),entregados:ya,sinpagar:o=>!vis(o).pagado}[fPed],abajo=o=>o.entrega==='delivery';
   $('que').textContent={falta:'Pedidos que todavía no recogieron o que todavía no se enviaron.',entregados:'Pedidos que ya recogieron o que ya se enviaron.',sinpagar:'Pedidos que todavía no pagaron, entregados o no.'}[fPed];
   $('pedidos').classList.toggle('fin',ent2);
-  const L=rows.filter(o=>pasa(o)&&busca(o)).sort(porHora),X=L.filter(o=>!abajo(o)),Y=L.filter(abajo),otro=q&&!L.length?rows.filter(busca)[0]:null;
+  const L=rows.filter(o=>pasa(o)&&busca(o)).sort((a,b)=>(ent2?!!vis(a).pagado-!!vis(b).pagado:ya(a)-ya(b))||porHora(a,b)),X=L.filter(o=>!abajo(o)),Y=L.filter(abajo),otro=q&&!L.length?rows.filter(busca)[0]:null;
   const tit=(id,cl,t,n)=>{$(id).className=cl;$(id).innerHTML=`${t} <span>${n}</span>`};
-  $('hlp').hidden=fPed==='falta'||!X.length;$('blp').hidden=!X.length&&!!Y.length;$('bya').hidden=!Y.length;
-  if(ent2){tit('hlp','due','Entregado, pero falta cobrar',X.length);tit('hya','ok','Entregado y ya pagado',Y.length)}else{tit('hlp','pend','Falta entregar y falta cobrar',X.length);tit('hya','due','Entregado, pero falta cobrar',Y.length)}
+  $('hlp').hidden=!X.length;$('blp').hidden=!X.length&&!!Y.length;$('bya').hidden=!Y.length;
+  const [g1,g2]={falta:['Para recoger','Para delivery'],entregados:['Ya recogidos','Ya enviados por delivery'],sinpagar:['Falta cobrar: los que recogen','Falta cobrar: delivery']}[fPed];
+  tit('hlp','pend',g1,X.length);tit('hya','prog',g2,Y.length);
   pintar($('ly'),Y,tarjeta,'Ninguno');
   pintar($('lp'),X,tarjeta,!loaded?wait:!rows.length?'Todavía no hay pedidos. Anota el primero.':otro?`${otro.nombre} está en ${estado(otro)==='enviado'?'Entregados':'Por entregar'}.`:q?'Ningún pedido coincide.':{falta:'Ya se entregó todo.',entregados:'Todavía no se entregó ningún pedido.',sinpagar:'Ya pagaron todos.'}[fPed]);
   const nf={falta:f.length,entregados:E.length,sinpagar:no.length};

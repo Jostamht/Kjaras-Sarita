@@ -5,8 +5,8 @@ Página para llevar los pedidos de la venta de kjaras del sábado 26 de diciembr
 ## Qué hace
 
 - **Pedidos:** nombre, hora, cantidad, tipo (Simple o Doble) y pago. Arriba se elige entre:
-  - **Para recoger:** se divide en Falta que recojan, Ya recogieron y Falta cobrar.
-  - **Para delivery:** teléfono, dirección, link de Google Maps, WhatsApp y estado (En progreso, Entregado, Entregado sin pago).
+  - **Para recoger:** Falta que recojan, Ya recogieron y Falta cobrar.
+  - **Para delivery:** Falta enviar, Ya se enviaron y Falta cobrar. Cada pedido muestra teléfono, WhatsApp, dirección y ubicación de Google Maps.
 - **Conteo:** total de platos, chuletas y chorizos, lo que falta entregar, dinero pagado y por cobrar. Los precios y lo que lleva cada plato se cambian ahí mismo.
 - **Cuentas:** cada gasto con cantidad y monto. Los suma y los resta de lo cobrado para saber cuánto queda.
 

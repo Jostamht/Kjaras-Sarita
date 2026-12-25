@@ -66,13 +66,13 @@ main{padding-block:20px 60px}
 #fp{display:flex;gap:4px 28px}#fp button{background:none;padding:6px 0;border-radius:0;color:var(--soft);border-bottom:4px solid transparent;font-size:14px;line-height:1.2;text-align:left;white-space:nowrap}
 #fp button[aria-pressed=true]{color:var(--ink);border-color:var(--org);font-weight:700}#fp b{display:block;font-size:24px;font-weight:700}
 @media(max-width:699px){#fp{flex:1 1 100%;justify-content:space-between;gap:4px}#fp button{font-size:13px;font-weight:600!important}}
-.recuerda{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border:2px solid var(--org);border-radius:4px;background:#FFFDF9;color:var(--org);font-size:15px;font-weight:700;text-decoration:none;transition:transform .1s}.recuerda:active{transform:scale(.95)}.cob{display:flex;flex-wrap:wrap;gap:8px}
-.rp{grid-column:1/-1;margin:4px 0 8px}.mapa{display:inline-flex;align-items:center;min-height:44px;margin-left:8px;font-weight:700}
+.recuerda{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border:2px solid var(--org);border-radius:4px;background:#FFFDF9;color:var(--org);font-size:15px;font-weight:700;text-decoration:none;transition:transform .1s}.recuerda:active{transform:scale(.95)}
+.rp{grid-column:1/-1;margin:4px 0 8px;display:grid;gap:6px;justify-items:start}@media(min-width:860px){.rp{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center}}.mapa{display:inline-flex;align-items:center;min-height:44px;margin-left:8px;font-weight:700}
 .hora{display:inline-block;margin-right:4px;padding:0 7px;border-radius:4px;background:#FFFDF9;box-shadow:inset 0 0 0 1px var(--soft);font-weight:700;font-variant-numeric:tabular-nums}
 .tipos{display:flex;flex-wrap:wrap;gap:6px}.tipo{display:inline-flex;align-items:center;gap:7px;padding:3px 10px;border-radius:4px;background:#8A5641;color:#FFF3E3;font-weight:700;font-size:15px;line-height:1.3}
 .cu{display:inline-flex;align-items:center;gap:7px;margin-right:10px;font-size:18px;font-weight:600}.cu,#fp b{font-variant-numeric:normal}.tipo.d{background:#4A1410}
 button{transition:transform .1s}button:active{transform:scale(.95)}
-.o[data-hk=pago] [data-k=pago] i,.o[data-hk=ent] [data-k=ent] i,.o[data-hk=est] .est [aria-pressed=true]{animation:pop .3s ease-out}
+.o[data-hk=pago] [data-k=pago] i,.o[data-hk=ent] [data-k=ent] i{animation:pop .3s ease-out}
 @keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:none}}
 .hd,.lista .o{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) 112px 150px 210px 56px;gap:4px 16px;align-items:center;padding:6px 12px}
 .hd{background:var(--alt);font-weight:600;font-size:14px;padding-block:10px}
@@ -106,7 +106,7 @@ thead th{font-weight:600;font-size:14px;color:var(--soft)}tbody th{font-weight:6
 .tt th,.tt td{font-weight:700}.tt td{font-size:24px}tfoot th,tfoot td{background:var(--yel);color:#4A1410;border:0;font-weight:700}tfoot td{font-size:clamp(32px,9vw,52px);font-weight:900;line-height:1.1}
 .sub{margin:36px 0 12px}
 #pista{height:26px;background:#D9581F;border-radius:3px;overflow:hidden}#barra{height:100%;width:0;background:#4C8A3F}
-.ent b{font-size:19px}#delivery .exp{padding:8px 12px 0}.tsec{font-size:28px;font-weight:900;line-height:1.1;letter-spacing:-.01em}.dos2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 22px;max-width:640px}.dos2 a{padding:12px 14px;border:2px solid var(--line);border-radius:6px;background:#FFFDF9;color:var(--soft);font-size:18px;font-weight:700;line-height:1.25;text-decoration:none;transition:transform .1s}.dos2 a:active{transform:scale(.97)}.dos2 span{display:block;font-size:14px;font-weight:600}.dos2 a[aria-current]{background:#4A1410;border-color:#4A1410;color:#FFF3E3}#que{margin:0 0 12px}.blo+.blo{margin-top:26px}#blp[hidden]+.blo{margin-top:0}.blo h2{display:flex;justify-content:space-between;padding:10px 12px;border-radius:4px;background:var(--f);color:var(--c)}
+.ent b{font-size:19px}.tsec{font-size:28px;font-weight:900;line-height:1.1;letter-spacing:-.01em}.dos2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 22px;max-width:640px}.dos2 a{padding:12px 14px;border:2px solid var(--line);border-radius:6px;background:#FFFDF9;color:var(--soft);font-size:18px;font-weight:700;line-height:1.25;text-decoration:none;transition:transform .1s}.dos2 a:active{transform:scale(.97)}.dos2 span{display:block;font-size:14px;font-weight:600}.dos2 a[aria-current]{background:#4A1410;border-color:#4A1410;color:#FFF3E3}#que{margin:0 0 12px}.blo+.blo{margin-top:26px}#blp[hidden]+.blo{margin-top:0}.blo h2{display:flex;justify-content:space-between;padding:10px 12px;border-radius:4px;background:var(--f);color:var(--c)}
 .par{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin-top:10px}.par b{display:block;font-size:22px;font-weight:700}.par div:nth-child(2){text-align:right}.par.ent div{text-align:left}
 details{margin-top:36px;border-top:1px solid var(--line)}summary{padding-block:14px;font-weight:700;cursor:pointer}
 #cfg{max-width:460px;display:grid;gap:14px}.rec{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(2,minmax(0,1fr));gap:8px 12px;align-items:center}.rec input{text-align:center}
@@ -132,20 +132,10 @@ details{margin-top:36px;border-top:1px solid var(--line)}summary{padding-block:1
 </section>
 
 <style>
-#delivery{display:grid;gap:28px}@media(min-width:860px){#delivery{grid-template-columns:repeat(3,minmax(0,1fr))}}
-#delivery h2{background:var(--f);color:var(--c);border-radius:4px;padding:10px 12px;display:flex;justify-content:space-between}
-#delivery .o{padding:14px 0 18px;border-bottom:1px solid var(--line);display:grid;gap:4px}#delivery .none{padding:14px 12px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}.top h3{font-size:18px}.tel{font-size:18px;margin-right:12px}.wa{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px;border-radius:4px;background:#0F7A41;color:#fff;font-weight:700;text-decoration:none;transition:transform .1s}.wa:active{transform:scale(.95)}.wa i{font-size:22px}
-.est{display:grid;grid-template-columns:1fr 1fr;margin-top:8px;border:1px solid var(--soft);border-radius:4px;overflow:hidden}
-.est button{padding:6px 4px;border-radius:0;font-size:14px;background:none;white-space:nowrap}.est button+button{border-left:1px solid var(--soft)}
-[aria-pressed=true]:is(.est *,.dos *,#pagado){background:var(--f,var(--yel));color:var(--c,#4A1410);font-weight:700}
-.lista .o.ya,#delivery .o.ya{background:#E6D0B8;color:#6B4334;border-color:#D0B495;padding-inline:12px}#pedidos.fin .o.ya{background:none;color:inherit;border-color:var(--line)}
+[aria-pressed=true]:is(.dos *,#pagado){background:var(--f,var(--yel));color:var(--c,#4A1410);font-weight:700}
+.lista .o.ya{background:#E6D0B8;color:#6B4334;border-color:#D0B495;padding-inline:12px}#pedidos.fin .o.ya{background:none;color:inherit;border-color:var(--line)}
 </style>
-<section id="delivery" hidden>
-  <div><h2 class="prog">En progreso <span id="n_progreso"></span></h2><p class="soft exp">Todavía no se enviaron.</p><div id="l_progreso"></div></div>
-  <div><h2 class="fin">Entregado <span id="n_entregado"></span></h2><p class="soft exp">Ya se enviaron y ya están pagados.</p><div id="l_entregado"></div></div>
-  <div><h2 class="due">Entregado sin pago <span id="n_sinpago"></span></h2><p class="soft exp">Ya se enviaron, pero falta cobrar.</p><div id="l_sinpago"></div></div>
-</section>
 
 <style>
 #cuentas{max-width:820px}
@@ -206,7 +196,6 @@ dialog{border:0;padding:0;margin:0 0 0 auto;width:min(100%,440px);max-width:none
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const num=v=>{v=Number(v);return Number.isFinite(v)&&v>0?v:0},ent=v=>Math.floor(num(v)),fmt=n=>(Math.round(n*100)/100).toLocaleString('es-BO');
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-const EST=[['progreso','En progreso'],['enviado','Entregado']];
 const TXT=['nombre','hora','simple','doble','tel','dir','mapa','nota'],CF=['chuleta','chorizo','precio'];
 let db=null,rows=[],cfg=null,loaded=false,cfgLoaded=false,editId=null,draft=newId(),orig=null,entrega='recojo',pago=false,fPed='falta',cfgDirty=false,saving=false,timer,toastT;
 let gastos=[],gastosOk=false,gEdit=null,gId=newId();
@@ -215,8 +204,7 @@ let base=[];
 const mezcla=()=>{rows=base.map(o=>opt.has(o.id)?{...o,...opt.get(o.id).c}:o)},vis=o=>fijo.has(o.id)?{...o,...fijo.get(o.id).old}:o;
 
 const cerrado=o=>!!o.pagado&&estado(o)==='enviado';
-// Un delivery empieza en progreso; un pedido que se recoge empieza pendiente
-const estado=o=>o.estado==='enviado'?'enviado':o.entrega==='delivery'?'progreso':'pendiente';
+const estado=o=>o.estado==='enviado'?'enviado':'pendiente',esDel=o=>o.entrega==='delivery';
 const hora=o=>/^\d\d:\d\d$/.test(o.hora)?o.hora:'',porHora=(a,b)=>(hora(a)||'99').localeCompare(hora(b)||'99'),verHora=o=>hora(o)?`<span class="hora">${hora(o)}</span> `:'';
 const cant=o=>[['simple','simples'],['doble','dobles']].map(([k,p])=>ent(o[k])?`${ent(o[k])} ${ent(o[k])===1?k:p}`:'').filter(Boolean).join(' y ');
 const tipos=o=>`<div class="tipos">${[['simple','Simple',''],['doble','Doble',' d']].filter(t=>ent(o[t[0]])).map(t=>`<span class="cu">${ent(o[t[0]])} <span class="tipo${t[2]}">${t[1]}</span></span>`).join('')}</div>`;
@@ -241,14 +229,18 @@ function pintar(box,items,html,vacio){
   }
   old.forEach(e=>e.remove());
 }
-const COL={pendiente:'pend',progreso:'prog',enviado:'fin'};
 const caja=(k,on,si,no,c1,c0)=>`<button class="chk ${on?c1:c0}" data-k="${k}" data-a="${k}" aria-pressed="${on}"><i aria-hidden="true"></i>${on?si:no}</button>`;
+const datos=o=>`<p>${o.tel?`<b class="tel">${esc(o.tel)}</b> ${wa(o.tel)}`:'<span class="ojo">Falta el teléfono</span>'}</p><p>${o.dir||o.mapa?esc(o.dir)+mapa(o):'<span class="ojo">Falta la dirección</span>'}</p>`;
 function tarjeta(o){const d=o.entrega==='delivery',e=estado(o);
-  return `<div class="cli"><h3>${verHora(o)}${esc(o.nombre)}</h3>${o.nota?`<p class="soft">${esc(o.nota)}</p>`:''}</div><div class="pl">${tipos(o)}</div>${precio(o)}<div class="pg">${caja('pago',!!o.pagado,'Ya pagó','Falta cobrar','ok','due')}</div><div class="en">${d?`<a class="tag ${COL[e]}" href="#delivery">Delivery: ${e==='enviado'?'ya se envió':'falta enviar'}</a>`:caja('ent',e==='enviado','Ya recogió','Falta que recoja','fin','pend')}</div><button class="txt ed" data-k="edit" data-a="edit" aria-label="Editar pedido de ${esc(o.nombre)}">Editar</button>${recordar(o)?`<div class="rp">${recordar(o)}</div>`:''}`}
+  return `<div class="cli"><h3>${verHora(o)}${esc(o.nombre)}</h3>${o.nota?`<p class="soft">${esc(o.nota)}</p>`:''}</div><div class="pl">${tipos(o)}</div>${precio(o)}<div class="pg">${caja('pago',!!o.pagado,'Ya pagó','Falta cobrar','ok','due')}</div><div class="en">${caja('ent',e==='enviado',d?'Ya se envió':'Ya recogió',d?'Falta enviar':'Falta que recoja','fin','pend')}</div><button class="txt ed" data-k="edit" data-a="edit" aria-label="Editar pedido de ${esc(o.nombre)}">Editar</button>${d||recordar(o)?`<div class="rp">${d?datos(o):''}${recordar(o)}</div>`:''}`}
 function wa(t,txt='WhatsApp',msg=''){const c=msg?'recuerda':'wa',ic=msg?'':'<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>';let d=String(t||'').replace(/\D/g,'');if(d.length===8)d='591'+d;return d.length>=10?`<a href="https://wa.me/${d}${msg?'?text='+encodeURIComponent(msg):''}" target="_blank" rel="noopener" class="${c}">${ic}${txt}</a>`:''}
 const recordar=o=>o.pagado?'':wa(o.tel,'Recordar pago',`Hola ${String(o.nombre||'').trim()}, te escribimos por tu pedido de kjaras para el sábado 26: ${cant(o)}. El total es ${bs([o])}. Puedes pagar con el QR y mandarnos el comprobante por aquí. ¡Muchas gracias!`);
 // En Android, geo: deja elegir la app (Maps, Uber, PedidosYa...). En los demás abre Google Maps
 const DEMAPS=/^https:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|(www\.|maps\.)?google\.(com|com\.bo|bo))\//;
+// Las dos ventanas son iguales; solo cambian las palabras
+const TEXTO={recoger:{tab:['Falta que recojan','Ya recogieron','Falta cobrar'],que:['Clientes que todavía no vinieron a recoger.','Clientes que ya se llevaron su pedido.','Clientes que recogen y todavía no pagaron.'],nada:['No falta que recoja nadie.','Todavía no recogió nadie.','Ya pagaron todos los que recogen.'],si:'Ya recogió',no:'Falta que recoja'},
+delivery:{tab:['Falta enviar','Ya se enviaron','Falta cobrar'],que:['Pedidos que todavía no se enviaron.','Pedidos que ya salieron.','Deliverys que todavía no pagaron.'],nada:['No falta enviar ninguno.','Todavía no se envió ninguno.','Ya pagaron todos los deliverys.'],si:'Ya se envió',no:'Falta enviar'}};
+const TABS=['falta','entregados','sinpagar'],enDel=()=>location.hash==='#delivery',txt=o=>TEXTO[esDel(o)?'delivery':'recoger'];
 const mapa=o=>{const link=DEMAPS.test(o.mapa||'')?o.mapa:'',p=/^-?[\d.]+,-?[\d.]+$/.test(o.punto||'')?o.punto:'',t=p||o.lugar||(link?'':o.dir&&o.dir+', La Paz, Bolivia');
   if(!link&&!t)return '';const q=encodeURIComponent(t||''),geo=t&&/Android/i.test(navigator.userAgent);
   return ` <a class="mapa" ${geo?`href="geo:${p||'0,0'}?q=${q}"`:`href="${esc(link||'https://www.google.com/maps/search/?api=1&query='+q)}" target="_blank" rel="noopener"`}>Abrir ubicación</a>`};
@@ -257,27 +249,23 @@ async function ubicar(v){v.punto='';v.lugar='';if(!v.mapa)return '';
   const c=v.mapa.match(/^(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)$/);if(c){v.punto=c[1]+','+c[2];return ''}
   v.mapa=v.mapa.match(/https:\/\/\S+/)?.[0]||'';if(!DEMAPS.test(v.mapa))return 'mal';
   try{Object.assign(v,await buscarPunto(v.mapa))}catch(e){if(e?.acceso)throw e}return v.punto||v.lugar?'':'sin'}
-function envio(o){const e=estado(o);
-  return `<div class="top"><h3>${verHora(o)}${esc(o.nombre)}</h3><button class="txt" data-k="edit" data-a="edit" aria-label="Editar pedido de ${esc(o.nombre)}">Editar</button></div><div class="top">${tipos(o)}${precio(o)}</div><div class="cob">${caja('pago',!!o.pagado,'Ya pagó','Falta cobrar','ok','due')}${recordar(o)}</div><p>${o.tel?`<b class="tel">${esc(o.tel)}</b> ${wa(o.tel)}`:'<span class="ojo">Falta el teléfono</span>'}</p><p>${o.dir||o.mapa?esc(o.dir)+mapa(o):'<span class="ojo">Falta la dirección</span>'}</p>${o.nota?`<p class="soft">${esc(o.nota)}</p>`:''}<div class="est" role="group" aria-label="Estado">${EST.map(([k,t])=>`<button class="${COL[k]}" data-k="${k}" data-a="est" data-e="${k}" aria-pressed="${e===k}">${t}</button>`).join('')}</div>`}
 function pinta(){
   const q=$('q').value.trim().toLowerCase(),wait='Cargando pedidos…',no=rows.filter(o=>!o.pagado),f=rows.filter(o=>estado(o)!=='enviado'),pag=rows.filter(o=>o.pagado);
   const E=rows.filter(o=>estado(o)==='enviado'),busca=o=>!q||`${o.nombre||''} ${o.tel||''}`.toLowerCase().includes(q),ya=o=>estado(vis(o))==='enviado',ent2=fPed==='entregados';
   // Cada pestaña dice qué muestra. Si hay dos grupos, cada uno lleva su título
-  const pasa={falta:o=>!ya(o),entregados:ya,sinpagar:o=>!vis(o).pagado}[fPed],abajo=ent2?o=>!!vis(o).pagado:ya,R=rows.filter(o=>o.entrega!=='delivery');
-  $('que').textContent={falta:'Clientes que todavía no vinieron a recoger.',entregados:'Clientes que ya se llevaron su pedido.',sinpagar:'Clientes que recogen y todavía no pagaron.'}[fPed];
+  const pasa={falta:o=>!ya(o),entregados:ya,sinpagar:o=>!vis(o).pagado}[fPed],abajo=ent2?o=>!!vis(o).pagado:ya,R=rows.filter(o=>esDel(o)===enDel()),TX=TEXTO[enDel()?'delivery':'recoger'],n_=TABS.indexOf(fPed);
+  $('que').textContent=TX.que[n_];
   $('pedidos').classList.toggle('fin',ent2);
   const L=R.filter(o=>pasa(o)&&busca(o)).sort(porHora),X=L.filter(o=>!abajo(o)),Y=L.filter(abajo),otro=q&&!L.length?rows.filter(busca)[0]:null;
   const tit=(id,cl,t,n)=>{$(id).className=cl;$(id).innerHTML=`${t} <span>${n}</span>`};
   $('hlp').hidden=fPed==='falta'||!X.length;$('blp').hidden=!X.length&&!!Y.length;$('bya').hidden=!Y.length;
-  const [c1,g1,c2,g2]=ent2?['due','Ya recogió, pero falta cobrar','ok','Ya recogió y ya pagó']:['pend','Falta que recoja y falta cobrar','due','Ya recogió, pero falta cobrar'];
+  const [c1,g1,c2,g2]=ent2?['due',TX.si+', pero falta cobrar','ok',TX.si+' y ya pagó']:['pend',TX.no+' y falta cobrar','due',TX.si+', pero falta cobrar'];
   tit('hlp',c1,g1,X.length);tit('hya',c2,g2,Y.length);
   pintar($('ly'),Y,tarjeta,'Ninguno');
-  pintar($('lp'),X,tarjeta,!loaded?wait:!rows.length?'Todavía no hay pedidos. Anota el primero.':otro?`${otro.nombre} está en ${otro.entrega==='delivery'?'Para delivery':estado(otro)==='enviado'?'Ya recogieron':'Falta que recojan'}.`:q?'Ningún pedido coincide.':{falta:'No falta que recoja nadie.',entregados:'Todavía no recogió nadie.',sinpagar:'Ya pagaron todos los que recogen.'}[fPed]);
-  const cua=(l,t)=>loaded?(l.length?`${l.length===1?'Falta':'Faltan'} ${l.length} por ${t}`:'No falta ninguno'):'';$('nrec').textContent=cua(f.filter(o=>o.entrega!=='delivery'),'recoger');$('ndel').textContent=cua(f.filter(o=>o.entrega==='delivery'),'enviar');
+  pintar($('lp'),X,tarjeta,!loaded?wait:!rows.length?'Todavía no hay pedidos. Anota el primero.':otro?`${otro.nombre} está en ${esDel(otro)!==enDel()?(esDel(otro)?'Para delivery':'Para recoger'):txt(otro).tab[estado(otro)==='enviado'?1:0]}.`:q?'Ningún pedido coincide.':TX.nada[n_]);
+  const cua=l=>loaded?(l.length?`${l.length===1?'Falta':'Faltan'} ${l.length}`:'No falta ninguno'):'';$('nrec').textContent=cua(f.filter(o=>o.entrega!=='delivery'));$('ndel').textContent=cua(f.filter(o=>o.entrega==='delivery'));
   const nf={falta:R.filter(o=>estado(o)!=='enviado').length,entregados:R.filter(o=>estado(o)==='enviado').length,sinpagar:R.filter(o=>!o.pagado).length};
-  document.querySelectorAll('#fp button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.f===fPed);b.firstElementChild.textContent=loaded?nf[b.dataset.f]:'—'});
-  const D=rows.filter(o=>o.entrega==='delivery').sort(porHora);
-  for(const [k,va] of [['progreso',o=>estado(o)!=='enviado'],['entregado',cerrado],['sinpago',o=>estado(o)==='enviado'&&!o.pagado]]){const x=D.filter(o=>va(vis(o)));$('n_'+k).textContent=loaded?x.length:'';pintar($('l_'+k),x,envio,loaded?'Ninguno':wait)}
+  document.querySelectorAll('#fp button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.f===fPed);b.firstElementChild.textContent=loaded?nf[b.dataset.f]:'—';b.lastChild.textContent=TX.tab[TABS.indexOf(b.dataset.f)]});
   const S=rows.reduce((t,o)=>t+ent(o.simple),0),B=rows.reduce((t,o)=>t+ent(o.doble),0),c=set2('chuleta'),h=set2('chorizo'),v=x=>loaded&&x!==null?fmt(x):'—';
   [[S,c&&S*c[0],h&&S*h[0]],[B,c&&B*c[1],h&&B*h[1]],[S+B,c&&S*c[0]+B*c[1],h&&S*h[0]+B*h[1]],[platos(f),suma(f,'chuleta'),suma(f,'chorizo')]].forEach((r,i)=>r.forEach((x,j)=>$('t'+i+j).textContent=v(x)));
   $('aviso').hidden=!(cfgLoaded&&!(c&&h));
@@ -287,11 +275,11 @@ function pinta(){
   $('pfalta').textContent=loaded?cu(f):'—';$('pok').textContent=loaded?cu(E):'—';$('pdet').textContent=loaded&&E.length?`${E.length-nd} ${E.length-nd===1?'recogido':'recogidos'}, ${nd} por delivery`:'';
 }
 function ver(){const t=['pedidos','conteo','delivery','cuentas'].includes(location.hash.slice(1))?location.hash.slice(1):'pedidos';document.body.dataset.ver=t;
-  for(const s of ['pedidos','conteo','delivery','cuentas'])$(s).hidden=s!==t;
-  const enP=t==='pedidos'||t==='delivery';$('cab').hidden=!enP;
+  const enP=t==='pedidos'||t==='delivery';for(const s of ['pedidos','conteo','cuentas'])$(s).hidden=s==='pedidos'?!enP:s!==t;
+  $('cab').hidden=!enP;
   document.querySelectorAll('.dos2 a').forEach(a=>a.hash==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+(enP?'pedidos':t)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
-addEventListener('hashchange',()=>{ver();scrollTo(0,0)});
+addEventListener('hashchange',()=>{fPed='falta';ver();pinta();scrollTo(0,0)});
 
 function formUI(){
   $('fdel').hidden=entrega!=='delivery';
@@ -334,13 +322,13 @@ function escribir(id,fn){if(!listo())return Promise.resolve(false);
 function soltar(id){const h=fijo.get(id);if(!h)return;clearTimeout(h.t);fijo.delete(id);pinta();
   const o=rows.find(r=>r.id===id);if(!o)return;const a={...o,...h.old};
   const antes=estado(a)==='enviado',ahora=estado(o)==='enviado',des=()=>cambiar(o,h.old);
-  if(!antes&&ahora)aviso(`${o.nombre}: entregado${o.pagado?' y ya pagado':', pero falta cobrar'}`,des);
-  else if(antes&&!ahora)aviso(`${o.nombre} volvió a ${o.entrega==='delivery'?'En progreso':'Falta que recojan'}`,des);
+  if(!antes&&ahora)aviso(`${o.nombre}: ${txt(o).si.toLowerCase()}${o.pagado?' y ya pagó':', pero falta cobrar'}`,des);
+  else if(antes&&!ahora)aviso(`${o.nombre} volvió a ${txt(o).tab[0]}`,des);
   else if(!a.pagado&&o.pagado)aviso(`${o.nombre}: ya pagó`,des)}
 // Marca al instante, deja ver el cambio y después mueve el pedido
 function cambiar(o,c,k){if(!listo())return;const id=o.id,n=(opt.get(id)?.n||0)+1;
   if(k){const h=fijo.get(id)||{old:{estado:estado(o),pagado:!!o.pagado}};clearTimeout(h.t);h.k=k;fijo.set(id,h);
-    h.t=setTimeout(()=>{const x=rows.find(r=>r.id===id),mueve=x&&(estado(x)!==h.old.estado||(!!x.pagado!==h.old.pagado&&(location.hash==='#delivery'?estado(x)==='enviado':fPed!=='falta')));
+    h.t=setTimeout(()=>{const x=rows.find(r=>r.id===id),mueve=x&&(estado(x)!==h.old.estado||(!!x.pagado!==h.old.pagado&&fPed!=='falta'));
       if(!mueve||matchMedia('(prefers-reduced-motion:reduce)').matches)return soltar(id);
       document.querySelectorAll('.o').forEach(e=>{if(e.dataset.id===id&&e.offsetHeight){e.style.overflow='hidden';e.animate([{height:e.offsetHeight+'px',minHeight:0,opacity:1},{height:0,minHeight:0,paddingBlock:0,opacity:0}],{duration:280,easing:'ease-in'}).onfinish=()=>e.style.overflow=''}});
       h.t=setTimeout(()=>soltar(id),270)},900)}
@@ -349,11 +337,11 @@ function cambiar(o,c,k){if(!listo())return;const id=o.id,n=(opt.get(id)?.n||0)+1
 function accion(e){const b=e.target.closest('[data-a]');if(!b)return;const o=rows.find(r=>r.id===b.closest('.o').dataset.id);if(!o)return;
   const a=b.dataset.a;
   if(a==='edit')editar(o);
-  const c=a==='pago'?{pagado:!o.pagado}:a==='ent'?{estado:estado(o)==='enviado'?'pendiente':'enviado'}:a==='est'&&estado(o)!==b.dataset.e?{estado:b.dataset.e}:null;
+  const c=a==='pago'?{pagado:!o.pagado}:a==='ent'?{estado:estado(o)==='enviado'?'pendiente':'enviado'}:null;
   if(c)cambiar(o,c,a);
 }
 async function borrar(o){if(await escribir(o.id,d=>d.delete())){cerrar();const {id,...copia}=o;aviso(`Se borró el pedido de ${o.nombre}`,()=>escribir(id,d=>d.set(copia)))}else ferr('No se pudo borrar. Intenta otra vez.')}
-$('lp').onclick=accion;$('ly').onclick=accion;$('delivery').onclick=accion;
+$('lp').onclick=accion;$('ly').onclick=accion;
 
 const llenaCfg=()=>{if(!cfgDirty)for(const [p,n] of [['s','simple'],['d','doble']])for(const k of CF)$(p+'_'+k).value=cfg?.[n]?.[k]??''};
 $('cfg').oninput=()=>{cfgDirty=true;$('cmsg').textContent='';guardaHot()};

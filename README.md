@@ -1,14 +1,18 @@
-# Kjaras Sarita
+# Pedidos de Sarita
 
-Página para llevar los pedidos de la venta de kjaras del sábado 26 de diciembre. Está pensada para que varias personas la usen al mismo tiempo desde el celular.
+Página para llevar los pedidos de las ventas de comida. Está pensada para que varias personas la usen al mismo tiempo desde el celular.
+
+- **Venta actual:** lomitos, sábado 9 de enero de 2027.
+- **Archivada:** kjaras, sábado 26 de diciembre de 2026. Se ve en la pestaña Archivo y su código está en la etiqueta `kjaras-2026`.
 
 ## Qué hace
 
-- **Pedidos:** nombre, hora, cantidad, tipo (Simple o Doble) y pago. Arriba se elige entre:
+- **Pedidos:** nombre, hora, cantidad, tipo (Simple o Completo) y pago. Arriba se elige entre:
   - **Para recoger:** Falta que recojan, Ya recogieron y Falta cobrar.
   - **Para delivery:** Falta enviar, Ya se enviaron y Falta cobrar. Cada pedido muestra teléfono, WhatsApp, dirección y ubicación de Google Maps.
-- **Conteo:** total de platos, chuletas y chorizos, lo que falta entregar, dinero pagado y por cobrar. Los precios y lo que lleva cada plato se cambian ahí mismo.
+- **Conteo:** total de lomitos, panes, filetes y huevos, lo que falta entregar, dinero pagado y por cobrar. Los precios y lo que lleva cada lomito se cambian ahí mismo.
 - **Cuentas:** cada gasto con cantidad y monto. Los suma y los resta de lo cobrado para saber cuánto queda.
+- **Archivo:** ventas terminadas, con sus pedidos, gastos y lo que quedó. Solo se pueden ver.
 
 ## Colores
 
@@ -24,7 +28,7 @@ Página para llevar los pedidos de la venta de kjaras del sábado 26 de diciembr
 
 - `public/index.html`: la página (HTML, CSS y JavaScript, sin compilar nada).
 - `public/nube.js`: conecta la página con la API, pide el PIN y maneja el respaldo.
-- `public/kjaras.jpg`: foto del encabezado.
+- `public/lomito.svg`: dibujo del encabezado.
 - `public/vista.jpg`: imagen que aparece al compartir el enlace.
 - `src/index.js`: API en Cloudflare Workers.
 - `src/mapa.js`: saca la ubicación de los links de Google Maps.
@@ -51,6 +55,10 @@ Cada cambio en `main` se publica solo.
 - Los cambios aparecen en los demás celulares en unos 4 segundos.
 - Cada cambio guarda solo el campo que se tocó, así dos personas pueden trabajar en el mismo pedido.
 - Después de 10 PIN equivocados, esa conexión se bloquea 15 minutos.
+
+## Datos de cada venta
+
+Cada venta guarda sus datos aparte en la tabla `docs`. Los lomitos están en rutas que empiezan con `lomitos/`. Las kjaras quedaron en `pedidos/`, `gastos/` y `config/`, y la API ya no deja escribir ahí.
 
 ## Probar en la computadora
 

@@ -1,6 +1,6 @@
 // Conecta la página con la API de Cloudflare: PIN, actualización cada 4 segundos y respaldo.
 {
-  const CADA = 4000, LLAVE = "kjaras-pin";
+  const CADA = 4000, LLAVE = "kjaras-pin", VENTA = "lomitos/";
   let pin = "", S = {}, listo = false, fallando = false, escribiendo = 0, vuelta = 0, leyendo = false, reloj;
   try { pin = localStorage.getItem(LLAVE) || ""; } catch {}
   const $ = (i) => document.getElementById(i);
@@ -50,20 +50,20 @@
   const meta = () => ({ fromCache: fallando, hasPendingWrites: false });
   const oir = (f) => { const g = () => listo && f(); oyentes.add(g); g(); return () => oyentes.delete(g); };
   const db = {
-    doc: (ruta) => ({
+    doc: (corta, ruta = VENTA + corta) => ({
       set: (d) => escribir(ruta, "PUT", d), update: (d) => escribir(ruta, "PATCH", d), delete: () => escribir(ruta, "DELETE"),
       onSnapshot: (f) => oir(() => f({ exists: ruta in S, data: () => S[ruta], metadata: meta() })),
     }),
-    collection: (c) => ({ onSnapshot: (f) => oir(() => f({ docs: Object.keys(S).filter((k) => k.startsWith(c + "/")).map((k) => ({ id: k.slice(c.length + 1), data: () => S[k] })), metadata: meta() })) }),
+    collection: (corta, c = VENTA + corta) => ({ onSnapshot: (f) => oir(() => f({ docs: Object.keys(S).filter((k) => k.startsWith(c + "/")).map((k) => ({ id: k.slice(c.length + 1), data: () => S[k] })), metadata: meta() })) }),
   };
 
   const dlg = document.createElement("dialog");
   dlg.id = "entrar";
   dlg.setAttribute("aria-labelledby", "marca");
-  dlg.innerHTML = `<div class="foto"></div><form><p id="marca">KJARAS</p><label for="pin">PIN<input id="pin" type="password" inputmode="numeric" autocomplete="current-password" pattern="[0-9]{4,8}" maxlength="8" title="De 4 a 8 números" required></label><p id="epin" class="ojo" role="alert"></p><button class="go">Entrar</button></form>`;
+  dlg.innerHTML = `<div class="foto"></div><form><p id="marca">LOMITOS</p><label for="pin">PIN<input id="pin" type="password" inputmode="numeric" autocomplete="current-password" pattern="[0-9]{4,8}" maxlength="8" title="De 4 a 8 números" required></label><p id="epin" class="ojo" role="alert"></p><button class="go">Entrar</button></form>`;
   const estilo = document.createElement("style");
   estilo.textContent = `#entrar{margin:0;width:100%;max-width:none;height:100%}#entrar[open]{display:flex;flex-direction:column}
-#entrar .foto{flex:0 0 32%;background:url(kjaras.jpg) 40% 45%/cover;border-bottom:6px solid var(--yel)}
+#entrar .foto{flex:0 0 32%;background:#4A1410 url(lomito.svg) 50% 55%/auto 78% no-repeat;border-bottom:6px solid var(--yel)}
 #entrar form{display:grid;gap:16px;width:min(100%,360px);margin:0 auto;padding:32px 20px}
 #marca{font-size:46px;font-weight:900;line-height:1;letter-spacing:-.02em;text-align:center}
 #pin{min-height:56px;font-size:26px;font-weight:700;letter-spacing:.3em;text-align:center}
@@ -93,7 +93,7 @@
     if (!listo) return di("Espera a que cargue la lista.");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 1)], { type: "application/json" }));
-    a.download = "kjaras-respaldo.json";
+    a.download = "lomitos-respaldo.json";
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
@@ -103,9 +103,9 @@
     $("copia").value = "";
     if (!f) return;
     let l;
-    try { l = Object.entries(JSON.parse(await f.text())).filter(([k, v]) => /^((?:pedidos|gastos)\/[\w-]{1,60}|config\/platos)$/.test(k) && v && typeof v === "object"); } catch {}
-    if (!l?.length) return di("Ese archivo no es una copia de los pedidos.");
-    const ya = l.filter(([k]) => /^(pedidos|gastos)\//.test(k) && k in S).length;
+    try { l = Object.entries(JSON.parse(await f.text())).filter(([k, v]) => /^lomitos\/((?:pedidos|gastos)\/[\w-]{1,60}|config\/platos)$/.test(k) && v && typeof v === "object"); } catch {}
+    if (!l?.length) return di("Ese archivo no es una copia de los lomitos.");
+    const ya = l.filter(([k]) => /^lomitos\/(pedidos|gastos)\//.test(k) && k in S).length;
     if (ya && !confirm(`${ya} pedidos o gastos de la copia ya están en la lista y se van a reemplazar. ¿Continuar?`)) return;
     $("subir").disabled = true;
     let n = 0;
@@ -114,6 +114,7 @@
     $("subir").disabled = false;
   };
 
+  window.leerArchivo = () => pedir("archivo");
   window.buscarPunto = (link) => pedir("punto", "POST", { link });
   window.claude = { use: async (n) => (n === "db" ? db : null) };
   leer();

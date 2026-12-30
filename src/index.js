@@ -1,7 +1,9 @@
 // API de la lista. Los archivos de public/ los sirve Cloudflare directamente.
 import { esDeMaps, resolver } from "./mapa.js";
 
-const RUTA = /^\/api\/doc\/((?:pedidos|gastos)\/[\w-]{1,60}|config\/platos)$/;
+// Cada venta guarda sus datos aparte. Solo se puede escribir en la venta actual;
+// la de kjaras (diciembre de 2026) quedó en pedidos/, gastos/ y config/, y solo se lee.
+const RUTA = /^\/api\/doc\/(lomitos\/(?:(?:pedidos|gastos)\/[\w-]{1,60}|config\/platos))$/;
 const MAX_FALLOS = 10, BLOQUEO = 15 * 60 * 1000;
 let tablas;
 
@@ -48,7 +50,11 @@ export default {
       const error = await revisarPin(req, env, guardado);
       if (error) return error;
       if (pathname === "/api/datos" && req.method === "GET") {
-        const { results } = await env.DB.prepare("SELECT ruta, datos FROM docs").all();
+        const { results } = await env.DB.prepare("SELECT ruta, datos FROM docs WHERE ruta >= 'lomitos/' AND ruta < 'lomitos0'").all();
+        return json(Object.fromEntries(results.map((r) => [r.ruta, JSON.parse(r.datos)])));
+      }
+      if (pathname === "/api/archivo" && req.method === "GET") {
+        const { results } = await env.DB.prepare("SELECT ruta, datos FROM docs WHERE (ruta >= 'pedidos/' AND ruta < 'pedidos0') OR (ruta >= 'gastos/' AND ruta < 'gastos0') OR ruta = 'config/platos'").all();
         return json(Object.fromEntries(results.map((r) => [r.ruta, JSON.parse(r.datos)])));
       }
       if (pathname === "/api/punto" && req.method === "POST") {

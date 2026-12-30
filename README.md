@@ -3,7 +3,7 @@
 Página para llevar los pedidos de las ventas de comida. Está pensada para que varias personas la usen al mismo tiempo desde el celular.
 
 - **Venta actual:** lomitos, sábado 9 de enero de 2027.
-- **Archivada:** kjaras, sábado 26 de diciembre de 2026. Se ve en la pestaña Archivo y su código está en la etiqueta `kjaras-2026`.
+- **Archivada:** kjaras, sábado 26 de diciembre de 2026. Se ve en la pestaña Archivo y su código está en la versión [`a0c5b20`](https://github.com/Jostamht/Kjaras-Sarita/tree/a0c5b20c7af20477fc8df32f776b4d49dcdc04d3).
 
 ## Qué hace
 

@@ -63,7 +63,7 @@
   dlg.innerHTML = `<div class="foto"></div><form><p id="marca">LOMITOS</p><label for="pin">PIN<input id="pin" type="password" inputmode="numeric" autocomplete="current-password" pattern="[0-9]{4,8}" maxlength="8" title="De 4 a 8 números" required></label><p id="epin" class="ojo" role="alert"></p><button class="go">Entrar</button></form>`;
   const estilo = document.createElement("style");
   estilo.textContent = `#entrar{margin:0;width:100%;max-width:none;height:100%}#entrar[open]{display:flex;flex-direction:column}
-#entrar .foto{flex:0 0 32%;background:#4A1410 url(lomito.svg) 50% 55%/auto 78% no-repeat;border-bottom:6px solid var(--yel)}
+#entrar .foto{flex:0 0 32%;background:#3C4F22 url(lomito.svg) 50% 55%/auto 78% no-repeat;border-bottom:6px solid var(--yel)}
 #entrar form{display:grid;gap:16px;width:min(100%,360px);margin:0 auto;padding:32px 20px}
 #marca{font-size:46px;font-weight:900;line-height:1;letter-spacing:-.02em;text-align:center}
 #pin{min-height:56px;font-size:26px;font-weight:700;letter-spacing:.3em;text-align:center}
